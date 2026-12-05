@@ -13,12 +13,102 @@
 2. 一些较为优质的待审论文可能不含有本文档中任一问题；
 3. 对于一些非通用的特定意见，请根据实际情况进行编写。
 
-此外，本存储库提供了 ``arrangeOrder.py`` 脚本来执行层次排序，要求被排序的文件遵循 GitHub 的 Markdown 规则以被该脚本正确解析其层次关系。
-凡行首至多允许三个空格，并以不超过六个连续“#”及一个空格开头的行，其连续“#”的数量即为该行层级。正文中不应出现此类行；如确需保留，可通过围栏代码块予以屏蔽。
-有需要者可以使用本存储库提供的 ``computePaperCount.py`` 脚本来通过简历中已按出版物合并的审稿经历计算总审稿篇数。
+此外，本存储库提供了 ``arrangeOrder.py`` 脚本来对同一节点下的子节点进行排序，要求被排序的文件遵循 GitHub 的 Markdown 规则以被该脚本正确解析其层次关系。
+该脚本仅解析各级标题和围栏代码块，先按编号升序排列（类似于 ``sort -V``），再按 Unicode 码点升序排列。
+本存储库还提供了 ``computePaperCount.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
 此处，强烈谴责某些期刊频繁邀约审稿（甚至送审应当在预审阶段打回而未在预审阶段打回的文章）却对审稿人稿件无理由秒拒（Desk-reject）的行为及由此导致的审稿人审稿量为其发文量数倍的现象。
 
-## 作者态度问题 / Author conduct issues
+## 1. 排版问题 / Formatting issues
+
+### 上级标题字号小于下级标题字号 / Higher-level heading font is smaller than a lower-level heading font
+
+The font size of a higher-level section title should be set larger than that of a lower-level section title. 
+
+### 不能出现在行首的标点符号出现在了行首 / Prohibited punctuation appears at the beginning of a line
+
+Please check your manuscript editor. Normally, the editor should automatically handle punctuation marks that should not appear at the beginning of a line. However, this article currently has a large number of punctuation marks at the beginning of lines. 
+
+### 作者单位列表字体不统一 / Inconsistent fonts in the affiliation list
+
+Please make the font family used in the author list and affiliations consistent. 
+
+### 全文字号统一难以区分上下级标题 / Uniform font size obscures the heading hierarchy
+
+All the text shares the same font size in this paper, which makes it hard to convey a superior-subordinate relationship in typesetting. The authors may need to adjust the font. For example, the authors can consider using different font sizes for the titles of sections and the titles of subsections. Using bold, italics, and regular fonts in the same font size is also acceptable to distinguish the titles of sections, the titles of subsections, and the content text. 
+
+### 分号后未接小写字母 / Letter after a semicolon is not lowercase
+
+The paper uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic papers, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase.
+
+### 多段落排版不正确 / Incorrect multi-paragraph formatting
+
+The formatting of multiple paragraphs seems incorrect. There are two formats for writing multiple paragraphs. To use the indented writing style, the first paragraph is not indented, and each paragraph from the second onwards is left with three spaces at the beginning, with no blank lines between paragraphs. To use the aligned style, there is no space at the beginning of a paragraph (top-aligned), but there is a blank line between paragraphs. 
+
+### 引号格式不统一 / Inconsistent quotation mark formatting
+
+Some quotation marks are straight, and some are curved. Please standardize the quotation mark format. 
+
+### 括号排版不正确 / Incorrect parenthesis formatting
+
+Please always remember that any bracket (including but not limited to curly brackets, square brackets, parentheses, and equations enclosed by a pair of $) should be treated as a whole and typeset as a single word in the paper. Here are some examples. Hope they can be helpful. 
+
+```text
+This is an orange(fruit). -> Incorrect
+This is an orange(fruit) . -> Incorrect
+This is an orange(fruit)  . -> Incorrect
+This is an orange (fruit). -> Correct
+This is an orange (fruit) . -> Incorrect
+This is an orange (fruit)  . -> Incorrect
+This is an orange  (fruit). -> Incorrect
+This is an orange  (fruit) . -> Incorrect
+This is an orange  (fruit)  . -> Incorrect
+```
+
+```text
+This is an orange(color)orange. -> Incorrect
+This is an orange(color) orange. -> Incorrect
+This is an orange(color)  orange. -> Incorrect
+This is an orange (color)orange. -> Incorrect
+This is an orange (color) orange. -> Correct
+This is an orange (color)  orange. -> Incorrect
+This is an orange  (color)orange. -> Incorrect
+This is an orange  (color) orange. -> Incorrect
+This is an orange  (color)  orange. -> Incorrect
+```
+
+### 数值和单位之间没有空格 / Missing space between a number and its unit
+
+Except for "%", "℃", "°", and "$", a space character is required between numerals and units. 
+
+### 文本出现了多个空格字符 / Multiple consecutive spaces in the text
+
+There are two or more consecutive space characters in the text. Please use one space character only. 
+
+### 文本应使用两端对齐而非左对齐 / Text should be justified rather than left-aligned
+
+The text should be justified (aligned to both margins) rather than left-aligned. 
+
+### 文章字体导致文章难以阅读 / Document font impairs readability
+
+The font family used in this paper seriously affects readability. Please consider changing the font family. It is recommended to use "Times New Roman" as the font family. 
+
+### 文章存在乱码字符 / Garbled characters in the paper
+
+There are unrecognized characters in this paper. Please double-check the paper before submission. 
+
+### 曲引号前后引号使用不正确 / Incorrect use of opening and closing curly quotation marks
+
+The paper uses curved quotation marks. However, the opening and closing quotation marks are not written correctly. Please use the correct directional quotation marks to express the opening and closing quotation marks. 
+
+### 标点符号后面未加空格 / Missing space after punctuation
+
+When a non-prefix punctuation symbol, such as a period, comma, semicolon, or colon, is followed by a word or letter, there should be, and only should be, one space character between the punctuation symbol and the following word or letter. 
+
+### 返修高光字体颜色对人眼睛不友好 / Revision highlight color is visually uncomfortable
+
+While I truly appreciate the detailed changes highlighted in the revised version of the manuscript, using font colors like yellow to highlight the changes can be unfriendly to human eyes. Please consider using colors such as red, blue, green, or orange instead. 
+
+## 2. 作者态度问题 / Author conduct issues
 
 ### 文章含有 AI 注入提示词 / AI-injected prompts found in the manuscript
 
@@ -54,15 +144,15 @@ This paper suffers from a problem with its writing style and structure, specific
 
 Please remove the colons at the end of the titles of the sections and subsections. 
 
+#### （小）节标题序号格式不一致 / Inconsistent order number formatting in section and subsection headings
+
+There should be an order number at the beginning of each section and subsection heading. 
+
 #### （小）节标题未使用陈述语气 / Section or subsection title is not declarative
 
 Some section and subsection titles contain interrogative, rhetorical, or hypophora tones. I suggest revising them into declarative or nominal forms. 
 
 #### （小）节标题没有序号 / Section or subsection headings have no ordering
-
-There should be an order number at the beginning of each section and subsection heading. 
-
-#### （小）节标题序号格式不一致 / Inconsistent order number formatting in section and subsection headings
 
 There should be an order number at the beginning of each section and subsection heading. 
 
@@ -72,21 +162,21 @@ The section, subsection, and subsubsection titles have inconsistent indentation 
 
 ### 3.3 标题 / Title
 
-#### 手稿没有标题 / No academic manuscript titles
+#### 手稿主副标题排版存在误导性 / Misleading typesetting of the main title and the subtitle
 
-Please provide a title for this academic manuscript.  
+The current typesetting of the main title and the subtitle in the academic manuscript can be misleading. Please format the subtitle in a smaller font size than the main title and ensure that the subtitle does not appear bold while the main title is not bold. 
 
 #### 手稿有三个或以上的标题 / Three or more manuscript titles
 
 An academic manuscript should provide at most two academic manuscript titles. It is highly recommended to have one academic manuscript title. 
 
+#### 手稿没有标题 / No academic manuscript titles
+
+Please provide a title for this academic manuscript.  
+
 #### 手稿的两个标题不构成主副关系 / The two titles do not constitute a main title and a subtitle
 
 The two titles do not constitute a main title and a subtitle. Please revise them so that one serves as the main title and the other as its subtitle. 
-
-#### 手稿主副标题排版存在误导性 / Misleading typesetting of the main title and the subtitle
-
-The current typesetting of the main title and the subtitle in the academic manuscript can be misleading. Please format the subtitle in a smaller font size than the main title and ensure that the subtitle does not appear bold while the main title is not bold. 
 
 #### 文章标题冒号后面首字母未大写 / First letter after a colon in the title is not capitalized
 
@@ -120,10 +210,6 @@ The manuscript lists a relatively large number of authors for a study of this sc
 
 ### 3.5 摘要 / Abstract
 
-#### 摘要数量不正确 / Incorrect number of Abstracts
-
-There should be an Abstract for an academic manuscript. 
-
 #### 摘要太短 / Abstract is too short
 
 The abstract is too brief. It is recommended to disclose more details about the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
@@ -132,31 +218,27 @@ The abstract is too brief. It is recommended to disclose more details about the 
 
 The Abstract is too long. Please refine the expression to simplify the Abstract. 
 
-#### 摘要结构松散 / Loose Abstract
+#### 摘要数量不正确 / Incorrect number of Abstracts
 
-While the Abstract covers the topic, its writing is somewhat loose. It is recommended to highlight the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
-
-#### 摘要结尾处无具体数据 / No specific data at the end of the abstract
-
-The Abstract lacks quantitative results. Key findings should be presented as quantitative outcomes to strengthen their impact at the end of the Abstract. 
-
-#### 科学或工程类文章摘要分点 / Bulleted Abstract in an academic manuscript from scientific or engineering
-
-The writing style of the Abstract is currently the writing style of academic manuscripts that come from the arts. The Abstract of academic manuscripts that come from science and engineering should be written in one paragraph without conceptual elaboration. 
+There should be an Abstract for an academic manuscript. 
 
 #### 摘要由每个节的总结拼接而来 / The Abstract is a compilation of summaries from each section
 
 Please do not merely compile section summaries. A satisfactory Abstract highlights the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
 
+#### 摘要结尾处无具体数据 / No specific data at the end of the abstract
+
+The Abstract lacks quantitative results. Key findings should be presented as quantitative outcomes to strengthen their impact at the end of the Abstract. 
+
+#### 摘要结构松散 / Loose Abstract
+
+While the Abstract covers the topic, its writing is somewhat loose. It is recommended to highlight the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
+
+#### 科学或工程类文章摘要分点 / Bulleted Abstract in an academic manuscript from scientific or engineering
+
+The writing style of the Abstract is currently the writing style of academic manuscripts that come from the arts. The Abstract of academic manuscripts that come from science and engineering should be written in one paragraph without conceptual elaboration. 
+
 ### 3.6 关键词 / Keywords
-
-#### 关键词字段标签拼写不正确 / Incorrect keyword field label spelling
-
-The "Key words" should be written as "Keywords". 
-
-#### 关键词空格使用不当 / Incorrect use of space character in keywords
-
-There should be no space characters between the word "Keywords" and the colon after it. There should be one, and only one, space character between the colon after the word "Keywords" and the first keyword. 
 
 #### 关键词大小写不匹配 / Inconsistent capitalization of keywords
 
@@ -166,9 +248,17 @@ While keeping the professional writing of the academic terms, please capitalize 
 
 Please use "Keywords: " in bold as the field label and place it at the beginning of the keyword list. 
 
+#### 关键词字段标签拼写不正确 / Incorrect keyword field label spelling
+
+The "Key words" should be written as "Keywords". 
+
 #### 关键词数量太多 / Too many keywords
 
 Too many keywords are provided. Please reduce the number of keywords. 
+
+#### 关键词空格使用不当 / Incorrect use of space character in keywords
+
+There should be no space characters between the word "Keywords" and the colon after it. There should be one, and only one, space character between the colon after the word "Keywords" and the first keyword. 
 
 #### 没有关键词 / Missing keywords
 
@@ -176,17 +266,17 @@ Please provide the keywords for this paper after the Abstract.
 
 ### 3.7 引言 / Introduction
 
-#### 引言研究背景过长 / Too much research background in the Introduction
+#### 引言写得不好 / Poorly written introduction
 
-The authors use too many words to describe the research background in the Introduction section. Please consider moving some of them to the Related Work section, immediately after the Introduction section. 
+The Introduction section is not well-written. The Introduction section should briefly contain the related background, the limitations of the current existing (state-of-the-art) methods, research motivation, proposed methodologies, research contributions, and the paper's structure statements. 
 
 #### 引言只有一个小结 / Only one subsection in the Introduction
 
 There is only one subsection in the Introduction section. It is highly recommended to remove the subsection structure. Otherwise, please ensure that there are at least two subsections in the Introduction section. 
 
-#### 引言写得不好 / Poorly written introduction
+#### 引言研究背景过长 / Too much research background in the Introduction
 
-The Introduction section is not well-written. The Introduction section should briefly contain the related background, the limitations of the current existing (state-of-the-art) methods, research motivation, proposed methodologies, research contributions, and the paper's structure statements. 
+The authors use too many words to describe the research background in the Introduction section. Please consider moving some of them to the Related Work section, immediately after the Introduction section. 
 
 #### 引言结尾未列举贡献点或未提供剩余文章结构 / Introduction does not end with contributions or the paper organization
 
@@ -201,18 +291,6 @@ Normally, the Introduction section of an academic manuscript that comes from sci
 #### Related Work 没有对比 / No comparison in the related work section
 
 The Related Work section should compare the differences between the previous works, identify their shortcomings, and explain why the proposed method can outperform others. 
-
-#### 正文各节没有小节 / No subsections in body sections
-
-There are no subsections in any of the body sections. Please consider dividing the body sections into subsections to further structure this manuscript. 
-
-#### 正文各节分节过于频繁 / Excessive sectioning
-
-Some sections are divided into too many subsections, resulting in too little content in each subsection. Please reorganize the sections and subsections. 
-
-#### 综述手稿只“综”不“述” / The review manuscript summarizes without critical discussion
-
-A review should investigate the development of a specified topic, make comparisons between different methodologies in this field, vividly describe the current state-of-the-art methods, and propose possible future research directions. 
 
 #### 存在大量的短（小）节或（小）节被用于枚举用途 / Numerous short sections or sections used for enumeration
 
@@ -242,13 +320,25 @@ Some results of the baseline experiments are directly copied from the original p
 
 I appreciate that the authors use multiple evaluation metrics to evaluate and compare different methods. However, some evaluation metrics are better when the value is higher, while others are better when the value is lower. The authors should provide the formulas for these evaluation metrics and mark each evaluation metric with an up or down arrow accordingly to the right of it in the table header. 
 
-#### 缺乏重要的节 / Missing essential sections
+#### 正文各节分节过于频繁 / Excessive sectioning
 
-This paper lacks important sections. An academic paper should at least include, from beginning to end, an abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
+Some sections are divided into too many subsections, resulting in too little content in each subsection. Please reorganize the sections and subsections. 
+
+#### 正文各节没有小节 / No subsections in body sections
+
+There are no subsections in any of the body sections. Please consider dividing the body sections into subsections to further structure this manuscript. 
 
 #### 算法文章没有复杂度分析 / No complexity analysis in an algorithm paper
 
 This paper mainly focuses on algorithms. However, there is no time or memory complexity analysis. 
+
+#### 综述手稿只“综”不“述” / The review manuscript summarizes without critical discussion
+
+A review should investigate the development of a specified topic, make comparisons between different methodologies in this field, vividly describe the current state-of-the-art methods, and propose possible future research directions. 
+
+#### 缺乏重要的节 / Missing essential sections
+
+This paper lacks important sections. An academic paper should at least include, from beginning to end, an abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
 
 ### 3.9 结论 / Conclusions
 
@@ -266,18 +356,6 @@ The paper should strive for objectivity. The authors should consider analyzing t
 
 ### 3.10 文后各节 / Back matter sections
 
-#### 文后各节标题有序号 / Back matter section headings contain order numbers
-
-The headings of each back matter section should not contain order numbers. Please remove the order numbers from these headings. 
-
-#### 涉及人体数据但未提供伦理审查声明 / Human-subject data without an ethics review statement
-
-Please add ethical consideration statements, as this paper involves data from human subjects. The authors should attempt to obtain ethical approval from their university and submit the approved document as supplementary materials to the journal. 
-
-#### 未声明数据可用性 / Missing data availability statement
-
-It would be better to include a Data Availability section to release the datasets, algorithm implementations, and configurations to support reproducibility. One of the best ways is to publish them in a GitHub repository with a runnable GitHub workflow. 
-
 #### 数据可用性声明仅当有请求时才提供 / Declare in data availability statement that data will only be available on request
 
 Please proactively disclose the data, implementations, and configurations on a public GitHub repository with a runnable YML GitHub workflow provided. 
@@ -286,11 +364,19 @@ Please proactively disclose the data, implementations, and configurations on a p
 
 I can understand that the authors decide to publish their data after the publication. Please be reminded to publish them immediately after publication. 
 
+#### 文后各节标题有序号 / Back matter section headings contain order numbers
+
+The headings of each back matter section should not contain order numbers. Please remove the order numbers from these headings. 
+
+#### 未声明数据可用性 / Missing data availability statement
+
+It would be better to include a Data Availability section to release the datasets, algorithm implementations, and configurations to support reproducibility. One of the best ways is to publish them in a GitHub repository with a runnable GitHub workflow. 
+
+#### 涉及人体数据但未提供伦理审查声明 / Human-subject data without an ethics review statement
+
+Please add ethical consideration statements, as this paper involves data from human subjects. The authors should attempt to obtain ethical approval from their university and submit the approved document as supplementary materials to the journal. 
+
 ### 3.11 参考文献 / References
-
-#### 参考文献的标题不正确 / Incorrect References heading
-
-Please use "References" as the heading of the References. 
 
 #### 参考文献不存在 / Non-existent references cited
 
@@ -311,6 +397,10 @@ Please check the case of the letters in the author names, paper titles, and publ
 #### 参考文献的 DOI 不存在 / Non-existent DOIs of references
 
 The DOIs of some cited references cannot be resolved. Please double-check the reference list before submission. 
+
+#### 参考文献的标题不正确 / Incorrect References heading
+
+Please use "References" as the heading of the References. 
 
 #### 参考文献过时 / Outdated references
 
@@ -366,43 +456,9 @@ Details like the experimental logs should not be put in the body section. Please
 
 ### 3.13 多媒体 / Multimedia
 
-#### 算法（伪代码） / Algorithms and pseudocode
+#### 全文没有图表 / No figures or tables throughout the paper
 
-##### 伪代码被具体为（某种）编程语言 / Pseudocode Is Written in a Specific Programming Language
-
-Normally, in pseudocode, we use a single equals sign to express the equality relationship. The double equals sign is typically used in specific programming languages rather than in academic papers. When we need to denote assignment in pseudocode, we usually use $\gets$, which is a leftward arrow-like symbol. 
-
-##### 伪代码关键字未加粗 / Pseudocode keywords are not bold
-
-Keywords in pseudocode, such as "For" and "End For", should be in bold. 
-
-##### 未使用三线结构 / Three-Line Format Not Used
-
-The authors can consider using a three-line table to format the algorithms, where the first two lines surround the caption of the algorithms, and the last line serves as the ending line of the algorithm structure. 
-
-##### 算法文章没有伪代码 / No Pseudocode in an Algorithm Paper
-
-This paper mainly focuses on algorithms. However, there are no algorithms or pseudocode in this paper. 
-
-##### 算法是截图 / Algorithm Presented as a Screenshot
-
-Please make the algorithms editable. Using screenshots as algorithms is not allowed. 
-
-##### 算法标题位置不正确 / Incorrect Position of the Algorithm Caption
-
-A caption of an algorithm should be placed between the first two lines of the algorithm. 
-
-##### 算法没有标题 / Algorithm Has No Caption
-
-A caption of an algorithm should be placed between the first two lines of the algorithm. 
-
-##### 算法脚注格式不正确 / Incorrect Algorithm Footnote Format
-
-The footnotes of the algorithms are not typeset well. Please ensure that all footnotes use a consistent smaller font size compared to the algorithm body, and that they correctly correspond to the things that need to be explained. The footnotes are aligned to the left of the document or the column. Identifiers (symbols or numbers) in the footnotes are aligned with the last character of the identifier. There is a space between the identifier and the explanation of the identifier, and these spaces are also aligned. Using the ``threeparttable`` environment is a satisfying choice if LaTeX is used for formatting. Otherwise, please consider moving all the footnotes of the algorithms to the end of the captions. Nonetheless, this is not a good choice. 
-
-##### 过程使用冗余文字描述 / Procedure Described with Redundant Text
-
-The authors tried to describe some complex procedures in words, which leads to wordy paragraphs. Please try to use algorithms or pseudocode instead. 
+There are no figures or tables in this paper. This can lead to a direct "reject" decision. 
 
 #### 公式问题 / Equation issues
 
@@ -542,9 +598,43 @@ Multimedia elements, like figures, tables, equations, and algorithms, should be 
 
 The paper presents some multimedia elements like figures, tables, equations, and algorithms, but some of them are not referenced explicitly by statements in the plain text. The authors need to guarantee that each multimedia element is referenced explicitly by statements in the plain text. 
 
-#### 全文没有图表 / No figures or tables throughout the paper
+#### 算法（伪代码） / Algorithms and pseudocode
 
-There are no figures or tables in this paper. This can lead to a direct "reject" decision. 
+##### 伪代码关键字未加粗 / Pseudocode keywords are not bold
+
+Keywords in pseudocode, such as "For" and "End For", should be in bold. 
+
+##### 伪代码被具体为（某种）编程语言 / Pseudocode Is Written in a Specific Programming Language
+
+Normally, in pseudocode, we use a single equals sign to express the equality relationship. The double equals sign is typically used in specific programming languages rather than in academic papers. When we need to denote assignment in pseudocode, we usually use $\gets$, which is a leftward arrow-like symbol. 
+
+##### 未使用三线结构 / Three-Line Format Not Used
+
+The authors can consider using a three-line table to format the algorithms, where the first two lines surround the caption of the algorithms, and the last line serves as the ending line of the algorithm structure. 
+
+##### 算法文章没有伪代码 / No Pseudocode in an Algorithm Paper
+
+This paper mainly focuses on algorithms. However, there are no algorithms or pseudocode in this paper. 
+
+##### 算法是截图 / Algorithm Presented as a Screenshot
+
+Please make the algorithms editable. Using screenshots as algorithms is not allowed. 
+
+##### 算法标题位置不正确 / Incorrect Position of the Algorithm Caption
+
+A caption of an algorithm should be placed between the first two lines of the algorithm. 
+
+##### 算法没有标题 / Algorithm Has No Caption
+
+A caption of an algorithm should be placed between the first two lines of the algorithm. 
+
+##### 算法脚注格式不正确 / Incorrect Algorithm Footnote Format
+
+The footnotes of the algorithms are not typeset well. Please ensure that all footnotes use a consistent smaller font size compared to the algorithm body, and that they correctly correspond to the things that need to be explained. The footnotes are aligned to the left of the document or the column. Identifiers (symbols or numbers) in the footnotes are aligned with the last character of the identifier. There is a space between the identifier and the explanation of the identifier, and these spaces are also aligned. Using the ``threeparttable`` environment is a satisfying choice if LaTeX is used for formatting. Otherwise, please consider moving all the footnotes of the algorithms to the end of the captions. Nonetheless, this is not a good choice. 
+
+##### 过程使用冗余文字描述 / Procedure Described with Redundant Text
+
+The authors tried to describe some complex procedures in words, which leads to wordy paragraphs. Please try to use algorithms or pseudocode instead. 
 
 #### 表 / Tables
 
@@ -572,7 +662,7 @@ The footnotes of the tables are not typeset well. Please ensure that all footnot
 
 A caption should be provided before each table. 
 
-### 3.12 其他 / Others
+### 3.14 其它 / Others
 
 #### 上下级结构标题直接连接 / Adjacent parent and child section headings
 
@@ -642,7 +732,7 @@ The English is not well written. Some English expressions read like the result o
 
 The abbreviations of the academic terms are not used correctly. Each academic term whose abbreviation is going to be used frequently in a section should be given its full name, followed by its abbreviation in a pair of parentheses, when it first appears in that section. Subsequently, please always use the abbreviation throughout that section. 
 
-## 回复 editors / Replying to editors
+## 4. 回复 editors / Replying to editors
 
 请更改“Dear”后的称呼（如适用），并在“Yours sincerely”的下一行书写姓名和单位，如果不是第一次，可以在邮件正文第一句的第一个 for 之前加上“again”。
 
@@ -749,98 +839,7 @@ Best regards.
 Yours sincerely, 
 ```
 
-
-## 排版问题 / Formatting issues
-
-### 上级标题字号小于下级标题字号 / Higher-level heading font is smaller than a lower-level heading font
-
-The font size of a higher-level section title should be set larger than that of a lower-level section title. 
-
-### 不能出现在行首的标点符号出现在了行首 / Prohibited punctuation appears at the beginning of a line
-
-Please check your manuscript editor. Normally, the editor should automatically handle punctuation marks that should not appear at the beginning of a line. However, this article currently has a large number of punctuation marks at the beginning of lines. 
-
-### 作者单位列表字体不统一 / Inconsistent fonts in the affiliation list
-
-Please make the font family used in the author list and affiliations consistent. 
-
-### 全文字号统一难以区分上下级标题 / Uniform font size obscures the heading hierarchy
-
-All the text shares the same font size in this paper, which makes it hard to convey a superior-subordinate relationship in typesetting. The authors may need to adjust the font. For example, the authors can consider using different font sizes for the titles of sections and the titles of subsections. Using bold, italics, and regular fonts in the same font size is also acceptable to distinguish the titles of sections, the titles of subsections, and the content text. 
-
-### 分号后未接小写字母 / Letter after a semicolon is not lowercase
-
-The paper uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic papers, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase.
-
-### 多段落排版不正确 / Incorrect multi-paragraph formatting
-
-The formatting of multiple paragraphs seems incorrect. There are two formats for writing multiple paragraphs. To use the indented writing style, the first paragraph is not indented, and each paragraph from the second onwards is left with three spaces at the beginning, with no blank lines between paragraphs. To use the aligned style, there is no space at the beginning of a paragraph (top-aligned), but there is a blank line between paragraphs. 
-
-### 引号格式不统一 / Inconsistent quotation mark formatting
-
-Some quotation marks are straight, and some are curved. Please standardize the quotation mark format. 
-
-### 括号排版不正确 / Incorrect parenthesis formatting
-
-Please always remember that any bracket (including but not limited to curly brackets, square brackets, parentheses, and equations enclosed by a pair of $) should be treated as a whole and typeset as a single word in the paper. Here are some examples. Hope they can be helpful. 
-
-```text
-This is an orange(fruit). -> Incorrect
-This is an orange(fruit) . -> Incorrect
-This is an orange(fruit)  . -> Incorrect
-This is an orange (fruit). -> Correct
-This is an orange (fruit) . -> Incorrect
-This is an orange (fruit)  . -> Incorrect
-This is an orange  (fruit). -> Incorrect
-This is an orange  (fruit) . -> Incorrect
-This is an orange  (fruit)  . -> Incorrect
-```
-
-```text
-This is an orange(color)orange. -> Incorrect
-This is an orange(color) orange. -> Incorrect
-This is an orange(color)  orange. -> Incorrect
-This is an orange (color)orange. -> Incorrect
-This is an orange (color) orange. -> Correct
-This is an orange (color)  orange. -> Incorrect
-This is an orange  (color)orange. -> Incorrect
-This is an orange  (color) orange. -> Incorrect
-This is an orange  (color)  orange. -> Incorrect
-```
-
-### 数值和单位之间没有空格 / Missing space between a number and its unit
-
-Except for "%", "℃", "°", and "$", a space character is required between numerals and units. 
-
-### 文本出现了多个空格字符 / Multiple consecutive spaces in the text
-
-There are two or more consecutive space characters in the text. Please use one space character only. 
-
-### 文本应使用两端对齐而非左对齐 / Text should be justified rather than left-aligned
-
-The text should be justified (aligned to both margins) rather than left-aligned. 
-
-### 文章字体导致文章难以阅读 / Document font impairs readability
-
-The font family used in this paper seriously affects readability. Please consider changing the font family. It is recommended to use "Times New Roman" as the font family. 
-
-### 文章存在乱码字符 / Garbled characters in the paper
-
-There are unrecognized characters in this paper. Please double-check the paper before submission. 
-
-### 曲引号前后引号使用不正确 / Incorrect use of opening and closing curly quotation marks
-
-The paper uses curved quotation marks. However, the opening and closing quotation marks are not written correctly. Please use the correct directional quotation marks to express the opening and closing quotation marks. 
-
-### 标点符号后面未加空格 / Missing space after punctuation
-
-When a non-prefix punctuation symbol, such as a period, comma, semicolon, or colon, is followed by a word or letter, there should be, and only should be, one space character between the punctuation symbol and the following word or letter. 
-
-### 返修高光字体颜色对人眼睛不友好 / Revision highlight color is visually uncomfortable
-
-While I truly appreciate the detailed changes highlighted in the revised version of the manuscript, using font colors like yellow to highlight the changes can be unfriendly to human eyes. Please consider using colors such as red, blue, green, or orange instead. 
-
-## 期刊需求 / Journal requirements
+## 5. 期刊需求 / Journal requirements
 
 ### 没有图形摘要 / Missing graphical abstract
 
