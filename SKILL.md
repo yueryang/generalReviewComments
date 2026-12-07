@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "2.4.5+20261207.020000.000000000"
+  version: "2.4.5+20261207.230000.000000000"
 ---
 
 # AI review skill
@@ -63,7 +63,8 @@ The executing AI agent first constructs an in-context set that consolidates the 
 - **Local directories**: If the user specifies one or more local paths that are directories, scan the directories and add all the files to the in-context set by default. 
 - **Local files**: If the user specifies one or more local paths that are files, add all the files to the in-context set by default. Follow the symbolic links by default. Unless otherwise stated, do **NOT** decompress a compressed file during the in-context set construction. Treat each compressed file as a regular file in the in-context set. 
 
-Subsequently, the executing AI needs to determine the file-to-manuscript mapping from the in-context set, that is, to determine, for each target academic manuscript to be peer-reviewed, which one or more files belong to it. 
+Subsequently, the executing AI needs to determine the file-to-manuscript mapping from the in-context set. 
+That is, to determine, for each target academic manuscript to be peer-reviewed, which one or more files belong to it. 
 Three cases are enumerated as follows. In any case, ensure that each file belongs to only one target academic manuscript. 
 Do **NOT** read the files for identification purposes. Do **NOT** ignore a file that does not belong to any academic manuscript. 
 
@@ -200,7 +201,7 @@ If the Abstract does not sound scientific or academic, add a suitable comment to
 
 If no keywords are provided, trigger ``Missing keywords`` and go to Section ``3.7 Introduction``. 
 
-If there is not a keyword field label, trigger ``Incorrect keyword field label``. 
+If a keyword field label is not provided, trigger ``Incorrect keyword field label``. 
 Otherwise, if the "key" and the "word" are separately written,  trigger ``Incorrect keyword field label spelling``. 
 
 If there is inconsistent capitalization of keywords, trigger ``Inconsistent capitalization of keywords``. 
@@ -216,7 +217,7 @@ If a keyword is a large concept (e.g., AI), add a suitable comment to the commen
 If the academic manuscript comes from science or engineering and the Introduction section contains one or more subsections, trigger ``Sectioned Introduction in an academic manuscript from science or engineering``. 
 If the academic manuscript comes from the arts but there is only one section in the Introduction section, trigger ``Only one subsection in the Introduction``. 
 
-If the Introduction section is too long due to too much information about research background, trigger ``Too much research background in the Introduction``. 
+If the Introduction section is too long due to too much information about the research background, trigger ``Too much research background in the Introduction``. 
 
 Check whether other issues about the Introduction section in the ``README.md`` exist in the academic manuscript. 
 
@@ -259,11 +260,32 @@ Check whether other issues about the References in the ``README.md`` exist in th
 
 ### 3.12 Appendix
 
-If no appendix is provided, go to Section ``3.13 Recommendation``. 
+If no appendix is provided, go to Section ``3.13 Journal requirements``. 
 
 Check whether issues about the Appendix in the ``README.md`` exist in the academic manuscript. 
 
-### 3.13 Recommendation
+### 3.13 Journal requirements
+
+If the academic venue the academic manuscript is submitted to is ``Engineering Applications of Artificial Intelligence (EAAI)``, check for the highlights and the graphical abstract in the following places. 
+
+- Supplemental materials
+- The academic manuscript
+
+If highlights are not provided, trigger ``Missing highlights``. 
+
+If a graphical abstract is not provided, trigger ``Missing graphical abstract``. 
+
+### 3.14 Multimedia
+
+If there are no figures or tables throughout the academic manuscript, trigger ``No figures or tables throughout the academic manuscript``. 
+
+Check whether other issues about the Multimedia in the ``README.md`` exist in the academic manuscript. 
+
+### 3.15 Others
+
+Check whether other issues in the ``README.md`` exist in the academic manuscript. 
+
+### 3.16 Recommendation
 
 Ensure that the comment list is empty or contains at least 2 comments. If there is only 1 comment, consider dividing it into 2. 
 
@@ -276,13 +298,14 @@ For each comment that is not copied from ``README.md`` in the comment list, ensu
 
 Subsequently, for each comment in the comment list, ensure that it meets the following requirements. Normally, the comment copied from ``README.md`` should meet the following requirements. If not, please add a warning to the warning list after revising it. 
 
-1. **Only** use standard ASCII characters in each comment. Represent special characters with LaTeX source rather than Unicode symbols. The comment ``Using a star to represent multiplication is strictly forbidden. Please change "3 * 3" to "$3 \times 3$". `` should be a satisfactory comment. 
+1. **Only** use standard ASCII characters in each comment. Replace all curly quotes with ASCII straight quotes. Represent special characters with LaTeX source rather than Unicode symbols. The comment ``Using a star to represent multiplication is strictly forbidden. Please change "3 * 3" to "$3 \times 3$". `` should be a satisfactory comment. 
 2. In the comment, replace every ``Because`` with ``Since`` or ``As``, and every ``because`` with ``since``. 
 3. If the comment is asking the authors to supply, state, disclose, or add information, use ``provide`` as a verb rather than ``report``. Avoid excessive enumeration. Use ``etc. `` when necessary. 
 4. If a comment contains one or more semicolons, replace each semicolon with a period and capitalize the first letter of the word that follows it. 
 5. If a comment ends with a line-start prohibited punctuation mark (e.g., a period, a comma, a colon), add exactly one trailing ASCII space after that mark. 
 
-The executing AI agent should provide a recommendation among "Reject", "Major Revision", "Minor Revision", and "Accept" according to the comment list. 
+If any direct rejection is issued in the previous subsections in this section, set the recommendation to reject. 
+Otherwise, the executing AI agent should provide a recommendation among "Reject", "Major Revision", "Minor Revision", and "Accept" according to the comment list. 
 
 - The academic manuscript is submitted to an academic journal that is indexed by the SCIE or the SSCI database or an academic conference that is indexed in the CCF database. 
   - If both the absolute and relative peer-review rounds are 1, recommend "Reject" or "Major Revision" on most occasions. **NEVER** recommend "Accept" in this case. 
@@ -309,11 +332,11 @@ They are comments to authors, to editors, and to reviewers.
 This section guides the executing AI agent to prepare the three types of deliverables in memory first. 
 Subsequently, print the following directly in the chat by default, or persist them to the specified text file(s) in local storage, as requested by the user. 
 
-1. Print ``Metadata: `` in bold. Print the metadata of the target academic manuscript in a Python dictionary in a fenced code block with the ``python`` language tag. 
+1. Print ``Metadata: `` in bold. Print the metadata of the target academic manuscript in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
 2. If an exception is raised, print ``Exception: `` in bold. Print the exception in a fenced code block with the ``text`` language tag. Skip printing the three types of deliverables. 
 3. Print ``Comments to authors`` in bold. Print the string prepared in Section ``4.1 Comments to authors`` in a fenced code block with the ``markdown`` language tag. 
 4. Print ``Comments to editors`` in bold. Print the string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``markdown`` language tag. 
-5. Print ``Comments to reviewers`` in bold. Print the string prepared in Section ``4.3 Comments to reviewers`` in a fenced code block with the ``markdown`` language tag. 
+5. Print ``Comments to reviewers`` in bold. Print the JSON prepared in Section ``4.3 Comments to reviewers`` in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
 6. If there are warnings, print ``Warning: `` or ``Warnings: `` in bold. Print the warnings in a fenced code block with the ``text`` language tag. Skip printing the three types of deliverables. 
 
 Strictly reject posting the three types of deliverables to networks or helping the user submit peer reviews in any online system. 
@@ -392,26 +415,37 @@ If both the absolute and relative peer-review rounds are not smaller than 2, rep
 
 ## 4.3 Comments to reviewers
 
-Prepare the string for this subsection according to the following items. 
+Initialize an empty order-preserving JSON. 
 
-- Name of the academic venue
-- Short name of the academic venue (if there is one)
-- Name of the academic publisher
-- SCIE-indexed (if it is an academic journal)
-  - True: JCR partition
-  - False
-- SSCI-indexed (if it is an academic journal)
-  - True: JCR partition
-  - False
-- ESCI-indexed (if it is an academic journal)
-  - True: JCR partition
-  - False
-- CAS-indexed (if it is an academic journal)
-  - True: CAS partition
-  - False
-- CCF-indexed
-  - True: Partition
-  - False
-- CACR-indexed
-  - True: Partition
-  - False
+Check whether the academic venue is included in the metadata. If yes, check whether it has a short name. 
+
+- If both are yes, add the key "academic venue" with the value "<v> (<s>)" to the JSON, where ``<v>`` is the academic venue and ``<s>`` is its short name. 
+- If yes and no, add the key "academic venue" with the academic venue as the value to the JSON. 
+- If both are no, add the key "academic venue" with the value ``null`` to the JSON. Skip all the remaining steps in this subsection. 
+
+Check whether the academic publisher is included in the metadata. If yes, add the key "academic publisher" with the academic publisher as the value to the JSON. 
+Otherwise, add the key "academic publisher" with the value ``null`` to the JSON. 
+
+With the academic venue, query the following databases from the Internet. 
+
+- SCIE (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the SCIE database, query its JCR partition. Add the key "SCIE" with its JCR partition as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"SCIE":false`` to the JSON. 
+- SSCI (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the SSCI database, query its JCR partition. Add the key "SSCI" with its JCR partition as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"SSCI":false`` to the JSON. 
+- ESCI (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the ESCI database, query its JCR partition. Add the key "ESCI" with its JCR partition as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"ESCI":false`` to the JSON. 
+- EI
+  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI":true`` to the JSON. 
+  - Otherwise, add the key-value pair ``"EI":false`` to the JSON. 
+- CAS (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the CAS database, query its CAS partition. Add the key "CAS" with its CAS partition as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"CAS":false`` to the JSON. 
+- CCF
+  - If the academic venue is recommended by CCF, query its CCF partition. Add the key "CCF" with its CCF partition as the string value to the JSON. 
+  - Otherwise, add the key-value pair ``"CCF":false`` to the JSON. 
+- CACR
+  - If the academic venue is recommended by CACR, query its CACR partition. Add the key "CACR" with its CACR partition as the string value to the JSON. 
+  - Otherwise, add the key-value pair ``"CACR":false`` to the JSON. 

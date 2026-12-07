@@ -1,21 +1,26 @@
-# 通用论文审稿意见 / General Review Comments
+# 通用论文审稿意见 / General peer-review comments
 
-本存储库依照上百篇已被审阅的论文中常见的问题进行归类总结，进而形成通用论文审稿意见（Comments），
-其作用类似于香港大学 TALIC 面向研究型研究生（Research Postgraduate Students，简称“RPg”）开展有关如何教学的课程中的模板化反馈（Templated Feedback）。
+本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用论文审稿意见（Comments）。
+其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
 
-当正在被审阅的论文“命中”了相应的问题后，审稿人可直接将对应的审稿意见复制粘贴到相应的审稿意见区域中，并依照实际情况进行细化、补充、排序和标号。
-
-为便于检索，本文档已对每一部分的问题通过使用字符串比较的形式进行升序排序，并为生成式人工智能（Generative Artificial Intelligence，简称“GenAI”）智能体（Agent）提供了一份 [``SKILL.md``](./SKILL.md)。
-
-请注意：
+当待审论文“命中”某一问题时，审稿人可直接将对应意见添加到意见列表中，并依照实际情况进行细化、补充、排序和标号。以下是一些注意事项。
 
 1. 请勿将本文档中所有的审稿意见直接复制粘贴到一篇待审论文的审稿意见区域中，请仅将“被命中”的问题对应的审稿意见复制粘贴到相应的审稿意见区域中；
-2. 一些较为优质的待审论文可能不含有本文档中任一问题；
-3. 对于一些非通用的特定意见，请根据实际情况进行编写。
+2. 一些较为优质的待审论文可能不含有本文档中的任一问题；
+3. 对于一些并非通用的特定意见，请根据实际情况进行编写。
 
-此外，本存储库提供了 ``arrangeOrder.py`` 脚本来对同一节点下的子节点进行排序，要求被排序的文件遵循 GitHub 的 Markdown 规则以被该脚本正确解析其层次关系。
-该脚本仅解析各级标题和围栏代码块，先按编号升序排列（类似于 ``sort -V``），再按 Unicode 码点升序排列。
-本存储库还提供了 ``computePaperCount.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
+为便于检索，本存储库提供了 ``arrangeOrder.py`` 脚本，用于对同一节点下的子节点进行排序。
+待排序文件需遵循 GitHub Markdown 规则，以便脚本正确解析其层级关系。
+该脚本仅解析各级标题和围栏代码块，仅将各级标题开头以点连接的数字视为编号，随后应用以下规则进行排序。
+
+1. 有编号者优先，有编号者之间的比较按版本号比较模式比较编号（类似于 ``sort -V``）。
+2. 无编号者之间按照字符串比较方式进行比较，字符的大小由其码点决定。
+
+本存储库为生成式人工智能（Generative Artificial Intelligence，简称“GenAI”）智能体（Agent）提供了一份 [``SKILL.md``](./SKILL.md)。
+理论上，该技能不违反任何学术期刊或会议的 AI 审稿规范，因为本文档仅提供了无需理解内容即可检查出的基础性错误。
+如果某一生成式人工智能智能体在该技能运行期间拒绝审稿，请考虑更换模型。
+
+此外，本存储库提供了 ``computePaperCount.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
 此处，强烈谴责某些期刊频繁邀约审稿（甚至送审应当在预审阶段打回而未在预审阶段打回的文章）却对审稿人稿件无理由秒拒（Desk-reject）的行为及由此导致的审稿人审稿量为其发文量数倍的现象。
 
 ## 1. 排版问题 / Formatting issues
@@ -164,7 +169,7 @@ The section, subsection, and subsubsection titles have inconsistent indentation 
 
 #### 手稿主副标题排版存在误导性 / Misleading typesetting of the main title and the subtitle
 
-The current typesetting of the main title and the subtitle in the academic manuscript can be misleading. Please format the subtitle in a smaller font size than the main title and ensure that the subtitle does not appear bold while the main title is not bold. 
+The current typesetting of the main title and the subtitle in the academic manuscript can be misleading. Please format the subtitle in a smaller font size than the main title and ensure that the subtitle is not bold while the main title is not bold. 
 
 #### 手稿有三个或以上的标题 / Three or more manuscript titles
 
@@ -200,9 +205,9 @@ The current paper title contains an interrogative, rhetorical, or hypophora tone
 
 The current emails used for academic paper submission are informal. Please try to use institute-qualified emails. If it is difficult to use institute-qualified emails (e.g., if an institute-qualified email system often misses emails), a better option would be to use Gmail, where the email address should start with an English letter, and the length of the email address should be appropriate. 
 
-#### 双盲同行评审文章暴露姓名单位 / Names and affiliations disclosed in a double-blind review manuscript
+#### 双盲同行评审文章暴露姓名单位 / Names and affiliations disclosed in a double-blind peer-review academic manuscript
 
-While the paper was sent for a double-blind peer review, it exposes the names and affiliations. If the authors want to show their names and affiliations in the paper, please select a journal or conference that supports single-blind peer review and select single-blind peer review during submission. 
+While the academic manuscript was sent for double-blind peer review, it exposes the names and affiliations. If the authors want to show their names and affiliations in the paper, please select a journal or conference that supports single-blind peer review and select single-blind peer review during submission. 
 
 #### 小规模的论文被过多位作者署名 / Small-scale papers co-authored by too many authors
 
@@ -292,9 +297,13 @@ Normally, the Introduction section of an academic manuscript that comes from sci
 
 The Related Work section should compare the differences between the previous works, identify their shortcomings, and explain why the proposed method can outperform others. 
 
+#### 上下级结构标题直接连接 / Adjacent parent and child section headings
+
+The title of the superstructure cannot be directly connected to the title of the subordinate structure. Please add an introductory paragraph between the two. 
+
 #### 存在大量的短（小）节或（小）节被用于枚举用途 / Numerous short sections or sections used for enumeration
 
-There are many short subsubsections in this paper, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make each of the titles of subsubsections the first sentence in bold of the following paragraph. 
+There are many short subsubsections in this paper, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make each of the subsubsection headings the first sentence in bold in the following paragraph. 
 
 #### 存在大量短段落 / Numerous short paragraphs
 
@@ -310,7 +319,7 @@ There are no datasets, links to datasets, or data descriptions in the experiment
 
 #### 实验没有提供实验环境 / Experimental environment not provided
 
-Please provide the experimental environments, which are recommended to be written as the first subsection of the Experiments section. 
+Please provide the experimental environment, which is recommended to be written as the first subsection of the Experiments section. 
 
 #### 实验结果复制了原论文的结果而非自己复现 / Experimental results replicate the original paper's results rather than being independently reproduced
 
@@ -356,11 +365,11 @@ The paper should strive for objectivity. The authors should consider analyzing t
 
 ### 3.10 文后各节 / Back matter sections
 
-#### 数据可用性声明仅当有请求时才提供 / Declare in data availability statement that data will only be available on request
+#### 数据可用性声明仅当有请求时才提供 / Declare in the data availability statement that data will only be available on request
 
-Please proactively disclose the data, implementations, and configurations on a public GitHub repository with a runnable YML GitHub workflow provided. 
+Please proactively disclose the data, implementations, and configurations in a public GitHub repository with a runnable YML GitHub workflow provided. 
 
-#### 数据可用性声明在论文发表后才公开 / Declare in data availability statement that data will only be publicly available after publication
+#### 数据可用性声明在论文发表后才公开 / Declare in the data availability statement that data will only be publicly available after publication
 
 I can understand that the authors decide to publish their data after the publication. Please be reminded to publish them immediately after publication. 
 
@@ -400,7 +409,7 @@ The DOIs of some cited references cannot be resolved. Please double-check the re
 
 #### 参考文献的标题不正确 / Incorrect References heading
 
-Please use "References" as the heading of the References. 
+Please use "References" as the heading for the References. 
 
 #### 参考文献过时 / Outdated references
 
@@ -446,7 +455,7 @@ Initially, the in-text citation marks should be placed right after the statement
 
 ### 3.12 附录 / Appendix
 
-#### 影响审稿 / Appendix contains content that affect peer-review. 
+#### 影响审稿 / Appendix contains content that affects peer review. 
 
 The Appendix contains some important details that should be put in the body section. Please consider moving them to the corresponding section. 
 
@@ -454,11 +463,21 @@ The Appendix contains some important details that should be put in the body sect
 
 Details like the experimental logs should not be put in the body section. Please consider moving them to the Appendix. 
 
-### 3.13 多媒体 / Multimedia
+### 3.13 期刊需求 / Journal requirements
 
-#### 全文没有图表 / No figures or tables throughout the paper
+#### 3.13.1 没有高光 / Missing highlights
 
-There are no figures or tables in this paper. This can lead to a direct "reject" decision. 
+As suggested by the journal, the authors need to enumerate some highlights. The expressions of the highlights should be different from the contributions listed at the end of the Introduction section. 
+
+#### 3.13.2 没有图形摘要 / Missing graphical abstract
+
+As suggested by the journal, the authors need to provide a graphical abstract. 
+
+### 3.14 多媒体 / Multimedia
+
+#### 全文没有图表 / No figures or tables throughout the academic manuscript
+
+There are no figures or tables in this academic manuscript. This can lead to a direct "reject" decision. 
 
 #### 公式问题 / Equation issues
 
@@ -500,7 +519,7 @@ Variables are not defined in the standard academic form.
 
 ##### 变量直接使用英文单词 / English Words Used Directly as Variables
 
-For variables consisting of multiple letters, please consider using a simple single-letter or single-Greek letter to represent them, with a number in the lower right corner to distinguish if necessary. Otherwise, please make the variables in textual italics (using "\textit{}" in the mathematics environments in LaTeX). 
+For variables consisting of multiple letters, please consider using a simple single letter or single Greek letter to represent them, with a number in the lower right corner to distinguish them if necessary. Otherwise, please make the variables in textual italics (using "\textit{}" in the mathematics environments in LaTeX). 
 
 ##### 行内公式排版过于突兀 / Inline Equation Is Visually Disruptive
 
@@ -640,7 +659,7 @@ The authors tried to describe some complex procedures in words, which leads to w
 
 ##### 未使用三线表 / Three-Line Table Format Not Used
 
-Please format the tables in the three-line table format. If comparison is involved, please make the optimal values of each comparison group in bold. 
+Please format the tables in the three-line table format. If comparison is involved, please make the optimal values of each comparison group bold. 
 
 ##### 表是截图 / Table Presented as a Screenshot
 
@@ -662,11 +681,7 @@ The footnotes of the tables are not typeset well. Please ensure that all footnot
 
 A caption should be provided before each table. 
 
-### 3.14 其它 / Others
-
-#### 上下级结构标题直接连接 / Adjacent parent and child section headings
-
-The title of the superstructure cannot be directly connected to the title of the subordinate structure. Please add an introductory paragraph between the two. 
+### 3.15 其它 / Others
 
 #### 交叉学科文章写作风格混乱没有侧重 / Unfocused writing style in an interdisciplinary paper
 
@@ -684,11 +699,11 @@ There are no quantitative data throughout the paper, which is not acceptable in 
 
 Please provide more quantitative data. 
 
-#### 国际期刊出现意义不明的中文 / Unexplained chinese text in an international journal manuscript
+#### 国际期刊出现意义不明的中文 / Unexplained Chinese text in an international journal manuscript
 
 As this paper is submitted to an international journal, please check the Chinese characters carefully. If they are necessary, please add translations near them. 
 
-#### 国际期刊出现意义不明的其它语言 / Unexplained non-english text in an international journal manuscript
+#### 国际期刊出现意义不明的其它语言 / Unexplained non-English text in an international journal manuscript
 
 There are some statements written in non-English languages. As this paper is submitted to an international journal, please check them carefully. 
 
@@ -708,7 +723,7 @@ Please avoid paragraphs containing only one sentence.
 
 There are many enumerations in this paper, which read like AIGC. The authors need to refine the language and presentation. Meanwhile, please avoid copying AIGC and complex symbols in academic writing. 
 
-#### 文章英语表达欠佳难以理解 / Poor english expression to follow
+#### 文章英语表达欠佳难以理解 / Poor English expression to follow
 
 The manuscript contains numerous typographical errors, inconsistent formatting, wordy expressions, and incomplete sentences. It is very challenging for readers to follow the paper. A thorough language and formatting revision is required. 
 
@@ -838,13 +853,3 @@ Best regards.
 
 Yours sincerely, 
 ```
-
-## 5. 期刊需求 / Journal requirements
-
-### 没有图形摘要 / Missing graphical abstract
-
-As suggested by the journal, the authors need to provide a graphical abstract. 
-
-### 没有高光 / Missing highlights
-
-As suggested by the journal, the authors need to enumerate some highlights. The expressions of the highlights should be different from the contributions listed at the end of the Introduction section. 
