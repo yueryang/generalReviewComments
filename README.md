@@ -1,6 +1,8 @@
-# 通用论文审稿意见 / General peer-review comments
+# 通用同行评审意见 / General peer-review comments
 
-本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
+本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用学术论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
+
+当前版本为 "4.33.112+20261211.230000.000000000"。
 
 ## 1. 使用指南 / Instructions
 
@@ -18,7 +20,7 @@
 2. 无编号者之间按照字符串比较方式进行比较，字符的大小由其码点决定。
 
 本存储库为生成式人工智能（Generative Artificial Intelligence，简称“GenAI”）智能体（Agent）提供了一份 [``SKILL.md``](./SKILL.md)。
-理论上，该技能不违反任何学术期刊或会议的 AI 审稿规范，因为本文档仅提供了无需理解内容即可检查出的基础性错误。
+理论上，该技能不违反任何学术期刊或会议的 AI 审稿规范，因为本文档仅提供了无需理解内容即可检查出的基础性错误，且生成内容仍需人工复核。
 甚至可编写确定性算法代码，针对某一目标学术论文逐条核对本文档中的问题。
 如果某一生成式人工智能智能体在该技能运行期间拒绝审稿，请考虑更换模型，或使用确定性算法代码代替。
 
@@ -149,7 +151,7 @@ The manuscript contains interspersed components. Content belonging to one compon
 
 #### 跨级跳跃 / Skipped heading levels
 
-This paper suffers from a problem with its writing style and structure, specifically that some levels are skipped. For example, some first-level headings and third-level headings directly skip over second-level headings, which is not allowed. That is to say, between the titles of Section X and Section X.Y.Z, there should be a title of Section X.Y. Subsequently, there should be an introductory paragraph between the titles of Section X and Section X.Y and between the titles of Section X.Y and Section X.Y.Z. 
+This academic manuscript suffers from a problem with its writing style and structure, specifically that some levels are skipped. For example, some first-level headings and third-level headings directly skip over second-level headings, which is not allowed. That is to say, between the titles of Section X and Section X.Y.Z, there should be a title of Section X.Y. Subsequently, there should be an introductory paragraph between the titles of Section X and Section X.Y and between the titles of Section X.Y and Section X.Y.Z. 
 
 #### （小）节标题以冒号结尾 / Section or subsection title ends with a colon
 
@@ -345,7 +347,7 @@ There are no subsections in any of the body sections. Please consider dividing t
 
 #### 算法文章没有复杂度分析 / No complexity analysis in an algorithm paper
 
-This paper mainly focuses on algorithms. However, there is no time or memory complexity analysis. 
+This academic manuscript mainly focuses on algorithms. However, there is no time or memory complexity analysis. 
 
 #### 综述手稿只“综”不“述” / The review manuscript summarizes without critical discussion
 
@@ -353,7 +355,7 @@ A review should investigate the development of a specified topic, make compariso
 
 #### 缺乏重要的节 / Missing essential sections
 
-This paper lacks important sections. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
+This academic manuscript lacks important sections. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
 
 ### 3.9 结论 / Conclusions
 
@@ -639,7 +641,7 @@ The authors can consider using a three-line table to format the algorithms, wher
 
 ##### 算法文章没有伪代码 / No Pseudocode in an Algorithm Paper
 
-This paper mainly focuses on algorithms. However, there are no algorithms or pseudocode in this paper. 
+This academic manuscript mainly focuses on algorithms. However, there are no algorithms or pseudocode in this paper. 
 
 ##### 算法是截图 / Algorithm Presented as a Screenshot
 
@@ -691,7 +693,7 @@ A caption should be provided before each table.
 
 #### 交叉学科文章写作风格混乱没有侧重 / Unfocused writing style in an interdisciplinary paper
 
-This paper is interdisciplinary research. If it is more likely an engineering topic, the authors should consider using the writing style of an engineering research paper to conduct the writing and consider submitting the paper to a journal covering engineering topics. Otherwise, the authors should focus on explaining the principles by treating engineering methods as tools for proving their findings. 
+This academic manuscript is interdisciplinary research. If it is more likely an engineering topic, the authors should consider using the writing style of an engineering research paper to conduct the writing and consider submitting the paper to a journal covering engineering topics. Otherwise, the authors should focus on explaining the principles by treating engineering methods as tools for proving their findings. 
 
 #### 使用了不正规的序数词进行枚举 / Use of informal ordinal adverbs in enumerations
 
@@ -743,7 +745,7 @@ In several sentences of the manuscript, the causal relationships are stated more
 
 #### 无学术写作结构 / No academic writing structures
 
-This paper does not follow academic writing standards. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
+This academic manuscript does not follow academic writing standards. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
 
 #### 机翻味重 / Overly literal machine-translation style
 

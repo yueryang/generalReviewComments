@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "2.4.5+20261211.100000.000000000"
+  version: "4.22.4+20261211.230000.000000000"
 ---
 
 # AI review skill
@@ -10,7 +10,7 @@ metadata:
 This skill guides the executing AI agent on how to generate peer-review comments for target English academic manuscripts. 
 The generation outputs numbered comments, surrounded by an opening and a recommendation, in standard ASCII, based on the general review comments informed by insights drawn from hundreds of formal peer reviews. 
 When the user asks the executing AI agent to help review academic manuscripts, this skill should be invoked automatically. 
-If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, and ``Comments.docx`` from [https://github.com/yueryang/generalReviewComments](https://github.com/yueryang/generalReviewComments). 
+If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, ``TEMPLATES.md``, and ``Comments.docx`` from [https://github.com/yueryang/generalReviewComments](https://github.com/yueryang/generalReviewComments). 
 
 ## 1. Terminology
 
@@ -132,7 +132,7 @@ If both the absolute and relative peer-review rounds are not smaller than 2, che
 - If in at least 50% of the cases, the authors' responses were shorter in word count than the corresponding reviewer comments, trigger ``Insufficient care in the revised submission``. 
 - If at least 3 reviewers' comments are majorly altered in the authors' response, trigger ``Point-by-point response altered the reviewers' original wording``. 
 
-Now, the metadata, normally expressed as a JSON instance, of the target academic manuscript is formed. Missing metadata fields should be filled with ``null``. 
+Now, the metadata, normally expressed as an order-preserving JSON instance, of the target academic manuscript is formed. Missing or blank metadata fields should be filled with ``null``. 
 
 - "Clean academic manuscript": A string representing the local absolute path to the clean academic manuscript. 
 - "Marked academic manuscript": A string representing the local absolute path to the marked academic manuscript. 
@@ -425,30 +425,28 @@ Print the string in this subsection to the chat as "Comments to Authors".
 
 ### 4.2 Comments to editors
 
-If a template file is provided in the metadata, extract the questions asked by the editors by excluding the forms asking for numbered comments and reviewer's information in that template file. 
+If a template file is provided in the metadata, extract the questions asked by the editors by excluding the forms asking for numbered comments and reviewer information in that template file. 
+Answer the questions asked by the editors according to the comment list and the recommendation. The final string for this subsection is the answer. 
 
-Answer the questions asked by the editors according to the comment list and the recommendation. The string for this subsection is the answer. 
+Otherwise, check whether the academic venue or publisher is in ``TEMPLATES.md``. If yes, follow the corresponding guideline with the comment list and the recommendation passed to form the string. 
+If ``TEMPLATES.md``returns a string, this string is the final string for this subsection. 
 
-Otherwise, follow the remaining guidelines in this subsection to prepare the string. 
-
-Initialize the string as the content under ``Review completed`` in ``README.md``. 
-
+For any reason the ``TEMPLATES.md``returns ``null`` here, initialize the string as the content under ``Review completed`` in ``README.md``. 
 If the recommendation is "Reject", remove the line that expresses willingness to review the future versions of the target academic manuscript. 
-
 If both the absolute and relative peer-review rounds are not smaller than 2, replace ``Thank you for`` with ``Thank you again for``. 
 
-## 4.3 Comments to reviewers
+### 4.3 Comments to reviewers
 
 Initialize an empty order-preserving JSON. 
 
 Check whether the academic venue is included in the metadata. If yes, check whether it has a short name. 
 
-- If both are yes, add the key "academic venue" with the value "<v> (<s>)" to the JSON, where ``<v>`` is the academic venue and ``<s>`` is its short name. 
-- If yes and no, add the key "academic venue" with the academic venue as the value to the JSON. 
-- If both are no, add the key "academic venue" with the value ``null`` to the JSON. Skip all the remaining steps in this subsection. 
+- If both are yes, add the key "Academic venue" with the value "<v> (<s>)" to the JSON, where ``<v>`` is the academic venue and ``<s>`` is its short name. 
+- If yes and no, add the key "Academic venue" with the academic venue as the value to the JSON. 
+- If both are no, add the key "Academic venue" with the value ``null`` to the JSON. Skip all the remaining steps in this subsection. 
 
-Check whether the academic publisher is included in the metadata. If yes, add the key "academic publisher" with the academic publisher as the value to the JSON. 
-Otherwise, add the key "academic publisher" with the value ``null`` to the JSON. 
+Check whether the academic publisher is included in the metadata. If yes, add the key "Academic publisher" with the academic publisher as the value to the JSON. 
+Otherwise, add the key "Academic publisher" with the value ``null`` to the JSON. 
 
 With the academic venue, query the following databases from the Internet. 
 
@@ -461,6 +459,9 @@ With the academic venue, query the following databases from the Internet.
 - ESCI (if the academic venue is an academic journal)
   - If the academic venue is indexed by the ESCI database, query its JCR partition. Add the key "ESCI" with its JCR partition as the integer value to the JSON. 
   - Otherwise, add the key-value pair ``"ESCI": false`` to the JSON. 
+- Scopus
+  - If the academic venue is indexed by the Scopus database, add the key-value pair ``"Scopus": true`` to the JSON. 
+  - Otherwise, add the key-value pair ``"Scopus": false`` to the JSON. 
 - EI
   - If the academic venue is indexed by the EI database, add the key-value pair ``"EI": true`` to the JSON. 
   - Otherwise, add the key-value pair ``"EI": false`` to the JSON. 
