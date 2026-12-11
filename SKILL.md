@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.22.4+20261211.230000.000000000"
+  version: "4.22.4+20261211.232000.000000000"
 ---
 
 # AI review skill
@@ -10,7 +10,7 @@ metadata:
 This skill guides the executing AI agent on how to generate peer-review comments for target English academic manuscripts. 
 The generation outputs numbered comments, surrounded by an opening and a recommendation, in standard ASCII, based on the general review comments informed by insights drawn from hundreds of formal peer reviews. 
 When the user asks the executing AI agent to help review academic manuscripts, this skill should be invoked automatically. 
-If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, ``TEMPLATES.md``, and ``Comments.docx`` from [https://github.com/yueryang/generalReviewComments](https://github.com/yueryang/generalReviewComments). 
+If the user asks the executing AI agent to update this skill without specifying a URL, fetch the latest ``SKILL.md``, ``README.md``, ``TEMPLATES.md``, and ``Comments.docx`` from [https://github.com/yueryang/generic-peer-review-comments](https://github.com/yueryang/generic-peer-review-comments). 
 
 ## 1. Terminology
 

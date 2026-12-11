@@ -1,4 +1,4 @@
-# 通用同行评审意见 / General peer-review comments
+# 通用同行评审意见 / Generic peer-review comments
 
 本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用学术论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
 
