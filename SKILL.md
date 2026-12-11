@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "4.22.4+20261211.232000.000000000"
+  version: "4.22.4+20261212.003000.000000000"
 ---
 
 # AI review skill
@@ -109,6 +109,8 @@ Determine which academic venue the target academic manuscript is submitted to fr
 - If a cover letter is included in the **supplemental materials**, the academic venue may be indicated in the cover letter. 
 
 If the academic venue cannot be determined, leave that metadata field blank. 
+Otherwise, query the short name of the academic venue on the Internet. Add to the warning list if it fails. 
+If it succeeds and there is a short name, append a space character and the short name surrounded by a pair of parentheses to the value for the academic venue. 
 
 Determine which academic publisher the target academic manuscript will be published in if it is finally accepted from the following traces. 
 
@@ -118,7 +120,7 @@ Determine which academic publisher the target academic manuscript will be publis
 
 If the academic publisher cannot be determined, leave that metadata field blank. 
 
-Determine the academic manuscript type (e.g., research, review, case report, book chapter) based on the **clean academic manuscript** or the submission metadata within it. 
+Determine the title of the target academic manuscript and the academic manuscript type (e.g., research, review, case report, book chapter) based on the **clean academic manuscript** or the submission metadata within it. 
 
 Then, infer the absolute peer-review round and the relative peer-review round of the target academic manuscript from the following traces. 
 
@@ -132,20 +134,59 @@ If both the absolute and relative peer-review rounds are not smaller than 2, che
 - If in at least 50% of the cases, the authors' responses were shorter in word count than the corresponding reviewer comments, trigger ``Insufficient care in the revised submission``. 
 - If at least 3 reviewers' comments are majorly altered in the authors' response, trigger ``Point-by-point response altered the reviewers' original wording``. 
 
+With the academic venue, query the following databases on the Internet. 
+
+- SCIE (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the SCIE database, query its JCR quartile (1-4). Add the key "SCIE" with its JCR quartile as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"SCIE": false`` to the JSON. 
+- SSCI (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the SSCI database, query its JCR quartile (1-4). Add the key "SSCI" with its JCR quartile as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"SSCI": false`` to the JSON. 
+- ESCI (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the ESCI database, query its JCR quartile (1-4). Add the key "ESCI" with its JCR quartile as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"ESCI": false`` to the JSON. 
+- Scopus
+  - If the academic venue is indexed by the Scopus database, add the key-value pair ``"Scopus": true`` to the JSON. 
+  - Otherwise, add the key-value pair ``"Scopus": false`` to the JSON. 
+- EI
+  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI": true`` to the JSON. 
+  - Otherwise, add the key-value pair ``"EI": false`` to the JSON. 
+- CAS (if the academic venue is an academic journal)
+  - If the academic venue is indexed by the CAS database, query its CAS quartile (1-4). Add the key "CAS" with its CAS quartile as the integer value to the JSON. 
+  - Otherwise, add the key-value pair ``"CAS": false`` to the JSON. 
+- CCF
+  - If the academic venue is recommended by CCF, query its CCF quartile. Add the key "CCF" with its CCF quartile as the string value to the JSON. 
+  - Otherwise, add the key-value pair ``"CCF": false`` to the JSON. 
+- CACR
+  - If the academic venue is recommended by CACR, query its CACR quartile. Add the key "CACR" with its CACR quartile as the string value to the JSON. 
+  - Otherwise, add the key-value pair ``"CACR": false`` to the JSON. 
+
+For any of the queries that fail, add the information to the warning list. 
+
 Now, the metadata, normally expressed as an order-preserving JSON instance, of the target academic manuscript is formed. Missing or blank metadata fields should be filled with ``null``. 
 
 - "Clean academic manuscript": A string representing the local absolute path to the clean academic manuscript. 
 - "Marked academic manuscript": A string representing the local absolute path to the marked academic manuscript. 
-- "Authors' response": A string representing the local absolute path to the authors' response to the user. If responses to every reviewer are separated in different files, only record the one to the user in this field. 
+- "Authors' response": A string representing the local absolute path to the authors' response to the user. If responses to every reviewer are separated into different files, only record the one to the user in this field. 
 - "Supplemental materials": A list of strings representing the local absolute paths to the supplemental materials. 
 - "Peer review template": A string representing the local absolute path to the peer review template. 
 - "Academic venue": A string representing the academic venue. 
 - "Academic publisher": A string representing the academic publisher. 
+- "Academic manuscript title": A string representing the title of the target academic manuscript. 
 - "Academic manuscript type": A string representing the academic manuscript type. 
 - "Absolute peer-review round": An integer representing the absolute peer-review round. 
 - "Relative peer-review round": An integer representing the relative peer-review round. 
+- "SCIE": An integer representing the JCR quartile (1-4) in the SCIE database or the ``false`` boolean value if the academic venue is not in the SCIE database. 
+- "SSCI": An integer representing the JCR quartile (1-4) in the SSCI database or the ``false`` boolean value if the academic venue is not in the SSCI database. 
+- "ESCI": An integer representing the JCR quartile (1-4) in the ESCI database or the ``false`` boolean value if the academic venue is not in the ESCI database. 
+- "Scopus": A boolean value indicating whether the academic venue is indexed by the Scopus database. 
+- "EI": A boolean value indicating whether the academic venue is indexed by the EI database. 
+- "CAS": An integer representing the CAS quartile (1-4) or the ``false`` boolean value if the academic venue is not in the CAS database. 
+- "CCF": A string representing the CCF quartile (i.e., "A", "B", "C") or the ``false`` boolean value. 
+- "CACR": A string representing the CACR quartile (i.e., "A", "B", "C") or the ``false`` boolean value. 
 
 If the local absolute paths share a common parent or grandparent directory, add a key "Directory" before the key "Clean academic manuscript" and use local relative paths instead. 
+If the academic venue is unavailable, remove the keys as well as their values from "SCIE" to "CACR". 
 
 Unless otherwise stated, in this section, from Section ``3.2 Structure`` onward, operations on the target academic manuscript are by default operations on the **clean academic manuscript**. 
 The operation ``go to`` refers to going to a section, subsection, or subsubsection in this skill, not in the target academic manuscript. 
@@ -214,7 +255,7 @@ For the former case, this target academic manuscript should be rejected. If ``In
 
 Count the words in the Abstract. If 301 or more words are used, trigger ``Abstract is too long``. If 149 or fewer words are used, trigger ``Abstract is too short``. 
 
-If the target academic manuscript comes from science or engineering and the Abstract is bulleted or structured by inline headings, trigger ``Bulleted Abstract in an academic manuscript from scientific or engineering``. 
+If the target academic manuscript comes from science or engineering and the Abstract is bulleted or structured by inline headings, trigger ``Bulleted Abstract in an academic manuscript from science or engineering``. 
 
 If the Abstract is a compilation of summaries from each section, trigger ``The Abstract is a compilation of summaries from each section``. 
 
@@ -317,7 +358,7 @@ For each comment that is not copied from ``README.md`` in the comment list, ensu
 1. Write the entire review in natural English. Use the passive voice when it improves objectivity or emphasis. 
 2. If the comment contains both statements pointing out a problem and statements resolving a problem, ensure that the statements pointing out the problem precede the statements resolving the problem. 
 3. If the comment points out a problem with a potentially unexpected result, write the problem first and then the potentially unexpected result. For example, ``There are too many large blanks in this academic manuscript, which makes it hard for readers to follow. `` is a satisfactory comment. 
-4. If the comment states how to resolve a problem with detailed examples, write the solution first and then the detailed examples. For example, ``Please remove the large blanks in this academic manuscript. For example, please remove the large blank between Figures 1 and 2. `` is a satisfactory comment. 
+4. If the comment states how to resolve a problem with detailed examples, write the solution first and then the detailed examples. For instance, ``Please remove the large blanks in this academic manuscript. For example, please remove the large blank between Figures 1 and 2. `` is a satisfactory comment. 
 
 Subsequently, for each comment in the comment list, ensure that it meets the following requirements. Normally, comments directly copied from ``README.md`` should meet the following requirements. If not, please add a warning to the warning list after revising it. 
 
@@ -351,19 +392,17 @@ This section must be triggered by one of the following cases for each target aca
 - Metadata, a comment list, a warning list, and a recommendation are passed. 
 - Metadata, an exception, and a warning list are passed. 
 
-Normally, for each academic manuscript to be peer-reviewed, three types of deliverables should be returned to the user. 
-They are comments to authors, to editors, and to reviewers. 
-This section guides the executing AI agent to prepare the three types of deliverables in memory first. 
+Normally, for each academic manuscript to be peer-reviewed, two types of deliverables should be returned to the user. They are comments to authors, to editors, and to reviewers. 
+This section guides the executing AI agent to prepare the two types of deliverables in memory first. 
 Subsequently, print the following directly in the chat by default, or persist them to the specified text file(s) in local storage, as requested by the user. 
 
 1. Print ``Metadata: `` in bold. Print the metadata of the target academic manuscript in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
-2. If an exception is raised, print ``Exception: `` in bold. Print the exception in a fenced code block with the ``text`` language tag. Skip printing the three types of deliverables. 
+2. If an exception is raised, print ``Exception: `` in bold. Print the exception in a fenced code block with the ``text`` language tag. Skip printing the two types of deliverables. 
 3. Print ``Comments to authors`` in bold. Print the string prepared in Section ``4.1 Comments to authors`` in a fenced code block with the ``markdown`` language tag. 
-4. Print ``Comments to editors`` in bold. Print the string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``markdown`` language tag. 
-5. Print ``Comments to reviewers`` in bold. Print the JSON prepared in Section ``4.3 Comments to reviewers`` in a fenced code block with the ``json`` language tag. Indent each nesting level with exactly one tab character. 
-6. If there are warnings, print ``Warning: `` or ``Warnings: `` in bold. Print the warnings in a fenced code block with the ``text`` language tag. Skip printing the three types of deliverables. 
+4. Print ``Comments to editors`` in bold. Print the string prepared in Section ``4.2 Comments to editors`` in a fenced code block with the ``text`` language tag. 
+5. If there are warnings, print ``Warning: `` or ``Warnings: `` in bold. Print the warnings in a fenced code block with the ``text`` language tag. 
 
-Strictly reject posting the three types of deliverables to networks or helping the user submit peer reviews in any online system. 
+Strictly reject posting the two types of deliverables to the Internet or helping the user submit peer reviews in any online system. 
 
 ### 4.1 Comments to authors
 
@@ -421,7 +460,7 @@ If ``Incorrect in-text citation markers`` or ``Incorrect parenthesis formatting`
 In this case, append two line separators to the string. Append ``---`` to the string. Append a line separator to the string. 
 For each appendix comment, append a line separator and the appendix comment with an order number like 1., 2., etc. at the beginning to the string. 
 
-Print the string in this subsection to the chat as "Comments to Authors". 
+Now, the string is the final string for this subsection. 
 
 ### 4.2 Comments to editors
 
@@ -434,43 +473,3 @@ If ``TEMPLATES.md``returns a string, this string is the final string for this su
 For any reason the ``TEMPLATES.md``returns ``null`` here, initialize the string as the content under ``Review completed`` in ``README.md``. 
 If the recommendation is "Reject", remove the line that expresses willingness to review the future versions of the target academic manuscript. 
 If both the absolute and relative peer-review rounds are not smaller than 2, replace ``Thank you for`` with ``Thank you again for``. 
-
-### 4.3 Comments to reviewers
-
-Initialize an empty order-preserving JSON. 
-
-Check whether the academic venue is included in the metadata. If yes, check whether it has a short name. 
-
-- If both are yes, add the key "Academic venue" with the value "<v> (<s>)" to the JSON, where ``<v>`` is the academic venue and ``<s>`` is its short name. 
-- If yes and no, add the key "Academic venue" with the academic venue as the value to the JSON. 
-- If both are no, add the key "Academic venue" with the value ``null`` to the JSON. Skip all the remaining steps in this subsection. 
-
-Check whether the academic publisher is included in the metadata. If yes, add the key "Academic publisher" with the academic publisher as the value to the JSON. 
-Otherwise, add the key "Academic publisher" with the value ``null`` to the JSON. 
-
-With the academic venue, query the following databases from the Internet. 
-
-- SCIE (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the SCIE database, query its JCR partition. Add the key "SCIE" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SCIE": false`` to the JSON. 
-- SSCI (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the SSCI database, query its JCR partition. Add the key "SSCI" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SSCI": false`` to the JSON. 
-- ESCI (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the ESCI database, query its JCR partition. Add the key "ESCI" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"ESCI": false`` to the JSON. 
-- Scopus
-  - If the academic venue is indexed by the Scopus database, add the key-value pair ``"Scopus": true`` to the JSON. 
-  - Otherwise, add the key-value pair ``"Scopus": false`` to the JSON. 
-- EI
-  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI": true`` to the JSON. 
-  - Otherwise, add the key-value pair ``"EI": false`` to the JSON. 
-- CAS (if the academic venue is an academic journal)
-  - If the academic venue is indexed by the CAS database, query its CAS partition. Add the key "CAS" with its CAS partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"CAS": false`` to the JSON. 
-- CCF
-  - If the academic venue is recommended by CCF, query its CCF partition. Add the key "CCF" with its CCF partition as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CCF": false`` to the JSON. 
-- CACR
-  - If the academic venue is recommended by CACR, query its CACR partition. Add the key "CACR" with its CACR partition as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CACR": false`` to the JSON. 
