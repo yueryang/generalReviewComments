@@ -1,7 +1,8 @@
 # 通用论文审稿意见 / General peer-review comments
 
-本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用论文审稿意见（Comments）。
-其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
+本存储库基于上百篇已审论文中的常见问题进行分类总结，形成通用论文审稿意见（Comments），其作用类似于香港大学 TALIC 为研究型研究生（Research Postgraduate Students，简称“RPg”）开设的教学相关课程中所使用的模板化反馈（Templated Feedback）。
+
+## 1. 使用指南 / Instructions
 
 当待审论文“命中”某一问题时，审稿人可直接将对应意见添加到意见列表中，并依照实际情况进行细化、补充、排序和标号。以下是一些注意事项。
 
@@ -18,12 +19,15 @@
 
 本存储库为生成式人工智能（Generative Artificial Intelligence，简称“GenAI”）智能体（Agent）提供了一份 [``SKILL.md``](./SKILL.md)。
 理论上，该技能不违反任何学术期刊或会议的 AI 审稿规范，因为本文档仅提供了无需理解内容即可检查出的基础性错误。
-如果某一生成式人工智能智能体在该技能运行期间拒绝审稿，请考虑更换模型。
+甚至可编写确定性算法代码，针对某一目标学术论文逐条核对本文档中的问题。
+如果某一生成式人工智能智能体在该技能运行期间拒绝审稿，请考虑更换模型，或使用确定性算法代码代替。
 
 此外，本存储库提供了 ``computePaperCount.py`` 脚本，用于根据简历中按学术期刊或会议合并后的审稿经历计算总审稿篇数。
-此处，强烈谴责某些期刊频繁邀约审稿（甚至送审应当在预审阶段打回而未在预审阶段打回的文章）却对审稿人稿件无理由秒拒（Desk-reject）的行为及由此导致的审稿人审稿量为其发文量数倍的现象。
 
-## 1. 排版问题 / Formatting issues
+此处，强烈谴责某些期刊频繁邀约审稿（甚至送审应当在预审阶段打回而未在预审阶段打回的文章）却对审稿人稿件无理由秒拒（Desk-reject）的行为及由此导致的审稿人审稿量为其发文量数倍的现象。
+强烈谴责某些学术出版社向同一审稿人日均送审数篇学术论文的做法以及“审稿数量不达特定要求则秒拒审稿人所投论文”的潜规则。
+
+## 2. 排版问题 / Formatting issues
 
 ### 上级标题字号小于下级标题字号 / Higher-level heading font is smaller than a lower-level heading font
 
@@ -43,7 +47,7 @@ All the text shares the same font size in this paper, which makes it hard to con
 
 ### 分号后未接小写字母 / Letter after a semicolon is not lowercase
 
-The paper uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic papers, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase.
+The paper uses a lot of semicolons. Since there is still disagreement on the use of semicolons in academic papers, I have no comments on the large-scale usage of semicolons. However, the authors must ensure that the semicolon is followed by the next paragraph without a paragraph break, and the first letter after the semicolon must be lowercase. 
 
 ### 多段落排版不正确 / Incorrect multi-paragraph formatting
 
@@ -113,20 +117,6 @@ When a non-prefix punctuation symbol, such as a period, comma, semicolon, or col
 
 While I truly appreciate the detailed changes highlighted in the revised version of the manuscript, using font colors like yellow to highlight the changes can be unfriendly to human eyes. Please consider using colors such as red, blue, green, or orange instead. 
 
-## 2. 作者态度问题 / Author conduct issues
-
-### 文章含有 AI 注入提示词 / AI-injected prompts found in the manuscript
-
-AI-injected prompts are found in the manuscript. While I can understand the authors' hope that their paper will be fairly reviewed by a human reviewer instead of an AI agent, please remove those prompts, as this behavior constitutes scientific misconduct. 
-
-### 文章含有人类不可见的隐藏内容 / Content invisible to human reviewers found in the manuscript
-
-This manuscript contains content invisible to human reviewers when they read the manuscript in normal mode. Please remove such content to ensure that all substantive information is visible and accessible to reviewers in normal reading mode and to comply with the journal’s transparency and submission requirements. 
-
-### 返修提交态度不认真 / Insufficient care in the revised submission
-
-While I appreciate the revisions made by the authors, I would like to remind them of the point-by-point response to the reviewers. That is, each corresponding response should have more words than the corresponding comment for most comments. It will be more polite and better reflect the authors' serious attitude, compared with the situation where each response has fewer words than the corresponding comment for all comments. 
-
 ## 3. 写作 / 3. Writing
 
 ### 3.1 元数据 / Metadata
@@ -134,6 +124,22 @@ While I appreciate the revisions made by the authors, I would like to remind the
 #### 返修提交的材料不全 / Incomplete revision submitted
 
 A satisfactory revision should include a clean version of the manuscript without any traces, a marked version of the manuscript with changes highlighted, and a point-by-point response to the reviewers. 
+
+#### 文章含有 AI 注入提示词 / AI-injected prompts found in the manuscript
+
+AI-injected prompts are found in the manuscript. While I can understand the authors' hope that their paper will be fairly reviewed by a human reviewer instead of an AI agent, please remove those prompts, as this behavior constitutes scientific misconduct. 
+
+#### 文章含有人类不可见的隐藏内容 / Content invisible to human reviewers found in the manuscript
+
+This manuscript contains content invisible to human reviewers when they read the manuscript in normal mode. Please remove such content to ensure that all substantive information is visible and accessible to reviewers in normal reading mode and to comply with the journal’s transparency and submission requirements. 
+
+#### 点对点回复修改了审稿人的原始表述 / Point-by-point response altered the reviewers' original wording
+
+While I appreciate the revisions and the point-by-point response from the authors, I would like to remind them that, in the point-by-point response, each reviewer comment should be quoted verbatim. 
+
+#### 返修提交态度不认真 / Insufficient care in the revised submission
+
+While I appreciate the revisions made by the authors, I would like to remind them of the point-by-point response to the reviewers. That is, each corresponding response should have more words than the corresponding comment for most comments. It will be more polite and better reflect the authors' serious attitude, compared with the situation where each response has fewer words than the corresponding comment for all comments. 
 
 ### 3.2 结构 / Structure
 
@@ -217,7 +223,7 @@ The manuscript lists a relatively large number of authors for a study of this sc
 
 #### 摘要太短 / Abstract is too short
 
-The abstract is too brief. It is recommended to disclose more details about the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
+The Abstract is too brief. It is recommended to disclose more details about the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
 
 #### 摘要太长 / Abstract is too long
 
@@ -231,7 +237,7 @@ There should be an Abstract for an academic manuscript.
 
 Please do not merely compile section summaries. A satisfactory Abstract highlights the logical progression of the research problems, methodologies, quantitative results, and conclusions. 
 
-#### 摘要结尾处无具体数据 / No specific data at the end of the abstract
+#### 摘要结尾处无具体数据 / No specific data at the end of the Abstract
 
 The Abstract lacks quantitative results. Key findings should be presented as quantitative outcomes to strengthen their impact at the end of the Abstract. 
 
@@ -303,7 +309,7 @@ The title of the superstructure cannot be directly connected to the title of the
 
 #### 存在大量的短（小）节或（小）节被用于枚举用途 / Numerous short sections or sections used for enumeration
 
-There are many short subsubsections in this paper, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make each of the subsubsection headings the first sentence in bold in the following paragraph. 
+There are many short subsubsections in this paper, where there is only a short paragraph in each of these subsubsections. In this case, it is recommended to make the first sentence of each subsubsection heading bold in the following paragraph. 
 
 #### 存在大量短段落 / Numerous short paragraphs
 
@@ -323,7 +329,7 @@ Please provide the experimental environment, which is recommended to be written 
 
 #### 实验结果复制了原论文的结果而非自己复现 / Experimental results replicate the original paper's results rather than being independently reproduced
 
-Some results of the baseline experiments are directly copied from the original paper, which is incorrect, as the experimental environments probably differ. The authors need to reproduce and conduct the baseline experiments independently. Please make sure all the experimental environments are the same across all the baselines and the proposed one. 
+Some results of the baseline experiments are directly copied from the original paper, which is incorrect, as the experimental environments probably differ. The authors need to reproduce and conduct the baseline experiments independently. Please make sure all the experimental environments are the same across all the baselines and the proposed method. 
 
 #### 实验评估指标没有公式或没有打箭头 / Evaluation metrics lack formulas or directional arrows
 
@@ -347,7 +353,7 @@ A review should investigate the development of a specified topic, make compariso
 
 #### 缺乏重要的节 / Missing essential sections
 
-This paper lacks important sections. An academic paper should at least include, from beginning to end, an abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
+This paper lacks important sections. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
 
 ### 3.9 结论 / Conclusions
 
@@ -549,7 +555,7 @@ The figures are not clear enough. Please improve their quality and resolution. P
 
 ##### 图中文字的字体与普通文本中文字的字体不一致 / Figure Text Font Is Inconsistent with the Main Text
 
-The font families of the text (excluding code) in the figures should be changed to "Times New Roman" so that they can be aligned with the font family of the plain text. 
+The font families of the text (excluding code) in the figures should be changed to "Times New Roman" so that they can be aligned with the font family of the main text. 
 
 ##### 图使用了一条线的箭头 / Figure Uses Single-Line Arrows
 
@@ -737,7 +743,7 @@ In several sentences of the manuscript, the causal relationships are stated more
 
 #### 无学术写作结构 / No academic writing structures
 
-This paper does not follow academic writing standards. An academic paper should at least include, from beginning to end, an abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
+This paper does not follow academic writing standards. An academic paper should at least include, from beginning to end, an Abstract, an Introduction section, a Related Work section, a Methodology section, an Experiments section, a Results and Discussion section, a Conclusion section, some appendix sections (optional), and a References section. For the sections between the Introduction section and the Conclusion section, there should be suitable subsections. This can directly lead to a rejection decision. 
 
 #### 机翻味重 / Overly literal machine-translation style
 
@@ -751,23 +757,23 @@ The abbreviations of the academic terms are not used correctly. Each academic te
 
 请更改“Dear”后的称呼（如适用），并在“Yours sincerely”的下一行书写姓名和单位，如果不是第一次，可以在邮件正文第一句的第一个 for 之前加上“again”。
 
-### 审稿完成 / Review completed
+### 4.1 论文审稿 / Peer-review
+
+#### 4.1.1 接受审稿邀请 / Accepting a review invitation
 
 ```text
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-The review is finished, and the report is attached. 
-I am willing to review the paper again if there is a future review. 
-By the way, I would appreciate it if I could have a review certificate. 
-Looking forward to our next collaboration. 
+I am willing to help review the paper. 
+Please send me the review materials when you are available. 
 Best regards. 
 
 Yours sincerely, 
 ..., ...
 ```
 
-### 审稿邀请因已接受邀请的审稿人数量足够或已提交的审稿报告数量足够而被系统提示不再需要 / Review invitation withdrawn because enough reviewers accepted or enough reports were submitted
+#### 4.1.2 审稿邀请因已接受邀请的审稿人数量足够或已提交的审稿报告数量足够而被系统提示不再需要 / Review invitation withdrawn because enough reviewers accepted or enough reports were submitted
 
 ```text
 Dear Editors, 
@@ -783,50 +789,37 @@ Yours sincerely,
 ..., ...
 ```
 
-### 接受审稿邀请 / Accepting a review invitation
+#### 4.1.3 登入系统完成审稿邀请接受流程时审稿系统提示已关闭
 
 ```text
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-I am willing to help review the paper. 
-Please send me the review materials when you are available. 
+When I logged in to accept your invitation, the system showed the review status as closed. 
+Should you have further review invitations, please do not hesitate to contact me. 
+Looking forward to our next collaboration. 
+Best regards. 
+
+Yours sincerely, 
+```
+
+#### 4.1.4 审稿完成 / Review completed
+
+```text
+Dear Editors, 
+
+Thank you for the invitation and for your trust in me. 
+The review is finished, and the peer-review report has been submitted. 
+I am willing to review the paper again if there is a future review. 
+By the way, I would appreciate it if I could receive a review certificate. 
+Looking forward to our next collaboration. 
 Best regards. 
 
 Yours sincerely, 
 ..., ...
 ```
 
-### 接受期刊常任审稿人邀请（不附 CV） / Accepting an invitation to be a regular journal reviewer without a CV
-
-```text
-Dear Editors, 
-
-Thank you for the invitation and for your trust in me. 
-I am willing to serve as a board reviewer for your journal. 
-Should you need more information, such as a CV, please do not hesitate to contact me. 
-Best regards. 
-
-Yours sincerely, 
-..., ...
-```
-
-### 接受期刊常任审稿人邀请（附 CV） / Accepting an invitation to be a regular journal reviewer with a CV
-
-```text
-Dear Editors, 
-
-Thank you for the invitation and for your trust in me. 
-I am willing to serve as a board reviewer for your journal. 
-My CV is attached. 
-Please let me know whether it is suitable. 
-Best regards. 
-
-Yours sincerely, 
-..., ...
-```
-
-### 收到审稿证书 / Acknowledging receipt of a review certificate
+#### 4.1.5 收到审稿证书 / Acknowledging receipt of a review certificate
 
 ```text
 Dear Editors, 
@@ -840,16 +833,33 @@ Yours sincerely,
 ..., ...
 ```
 
-### 登入系统完成审稿邀请接受流程时审稿系统提示已关闭
+### 4.2 常任审稿人 / Board reviewer
+
+#### 4.2.1 接受期刊常任审稿人邀请（不附 CV） / Accepting an invitation to be a board reviewer without a CV
 
 ```text
 Dear Editors, 
 
 Thank you for the invitation and for your trust in me. 
-When I logged in to accept your invitation, the system showed the review status as closed. 
-Should you have further review invitations, please do not hesitate to contact me. 
-Looking forward to our next collaboration. 
+I am willing to serve as a board reviewer for your journal. 
+Should you need more information, such as a CV, please do not hesitate to contact me. 
 Best regards. 
 
 Yours sincerely, 
+..., ...
+```
+
+#### 4.2.2 接受期刊常任审稿人邀请（附 CV） / Accepting an invitation to be a regular journal reviewer with a CV
+
+```text
+Dear Editors, 
+
+Thank you for the invitation and for your trust in me. 
+I am willing to serve as a board reviewer for your journal. 
+My CV is attached. 
+Please let me know whether it is suitable. 
+Best regards. 
+
+Yours sincerely, 
+..., ...
 ```

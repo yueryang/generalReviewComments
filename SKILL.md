@@ -2,7 +2,7 @@
 name: peer-review-skill
 description: Generate peer-review comments in standard ASCII for target English academic manuscripts based on the general review comments. When the user asks the executing AI agent to help review academic manuscripts, automatically invoke this skill for each English manuscript independently. 
 metadata:
-  version: "2.4.5+20261207.230000.000000000"
+  version: "2.4.5+20261211.100000.000000000"
 ---
 
 # AI review skill
@@ -91,8 +91,8 @@ Try to classify each file as one of the materials by reading and parsing it.
 - **Supplemental materials**: Supporting files submitted with the academic manuscript but not included in it, such as figures and tables. Only access **supplemental materials** (e.g., decompress a compressed file, read a figure) when necessary. 
 - **Peer-review template**: A structured form provided by the academic venue for reviewers to prepare and organize their peer-review comments. 
 
-A target academic manuscript can be peer-reviewed only when a **clean academic manuscript** is provided and it can be successfully read and parsed. 
-If any of these conditions is not met, try to find an alternative according to the status of the **marked academic manuscript**. 
+A target academic manuscript can be peer-reviewed only when a **clean academic manuscript** is provided and can be successfully read and parsed. 
+If any of these conditions are not met, try to find an alternative according to the status of the **marked academic manuscript**. 
 
 - If a **marked academic manuscript** is provided, it can be successfully read and parsed, and the revisions are highlighted within the complete manuscript rather than shown only as isolated changes, then strictly follow the following steps. 
   1. If a **clean academic manuscript** is not provided, trigger ``Incomplete revision submitted``. 
@@ -126,8 +126,31 @@ Then, infer the absolute peer-review round and the relative peer-review round of
 - If all the files belonging to the target academic manuscript share the same directory, check whether there are any previous rounds of peer review and how many. This can only infer the relative peer-review round. 
 - If a **marked academic manuscript** is provided, the absolute peer-review round is at least the second. 
 
-Unless otherwise stated, in this section, from Section ``3.2 Structure`` onward, ``the academic manuscript`` refers to the target academic manuscript on most occasions, and operations on it are by default operations on the **clean academic manuscript**. 
+If both the absolute and relative peer-review rounds are not smaller than 2, check the point-by-point response. 
+
+- If it is not provided, trigger ``Incomplete revision submitted`` if it has not been triggered before. 
+- If in at least 50% of the cases, the authors' responses were shorter in word count than the corresponding reviewer comments, trigger ``Insufficient care in the revised submission``. 
+- If at least 3 reviewers' comments are majorly altered in the authors' response, trigger ``Point-by-point response altered the reviewers' original wording``. 
+
+Now, the metadata, normally expressed as a JSON instance, of the target academic manuscript is formed. Missing metadata fields should be filled with ``null``. 
+
+- "Clean academic manuscript": A string representing the local absolute path to the clean academic manuscript. 
+- "Marked academic manuscript": A string representing the local absolute path to the marked academic manuscript. 
+- "Authors' response": A string representing the local absolute path to the authors' response to the user. If responses to every reviewer are separated in different files, only record the one to the user in this field. 
+- "Supplemental materials": A list of strings representing the local absolute paths to the supplemental materials. 
+- "Peer review template": A string representing the local absolute path to the peer review template. 
+- "Academic venue": A string representing the academic venue. 
+- "Academic publisher": A string representing the academic publisher. 
+- "Academic manuscript type": A string representing the academic manuscript type. 
+- "Absolute peer-review round": An integer representing the absolute peer-review round. 
+- "Relative peer-review round": An integer representing the relative peer-review round. 
+
+If the local absolute paths share a common parent or grandparent directory, add a key "Directory" before the key "Clean academic manuscript" and use local relative paths instead. 
+
+Unless otherwise stated, in this section, from Section ``3.2 Structure`` onward, operations on the target academic manuscript are by default operations on the **clean academic manuscript**. 
 The operation ``go to`` refers to going to a section, subsection, or subsubsection in this skill, not in the target academic manuscript. 
+Always use ``This academic manuscript`` or ``the academic manuscript`` when referring to the target academic manuscript. 
+No matter how many authors there are in the target academic manuscript, always use "the authors", "they", "them", "their", "theirs", etc., to represent the authors. 
 
 ### 3.2 Structure
 
@@ -144,26 +167,26 @@ A correct academic manuscript should contain the following components.
 9. A section entitled Reference or References
 10. Appendix (optional)
 
-Read and parse the academic manuscript. Try to map the entire academic manuscript onto the structure above in an exhaustive and non-overlapping manner. 
+Read and parse the target academic manuscript. Try to map the entire target academic manuscript onto the structure above in an exhaustive and non-overlapping manner. 
 For the seventh component, if there is not a compliant section and the last section before the back matter sections case-insensitively contains "conclusion" in its heading, mark it as the seventh component. 
-Ensure that every part of the academic manuscript is assigned to exactly one of the listed components, with no gaps and no overlaps. 
+Ensure that every part of the target academic manuscript is assigned to exactly one of the listed components, with no gaps and no overlaps. 
 If an optional component is absent, no content should be assigned to it. 
-If the academic manuscript is not structured at all, for example, no heading-like lines or no sections at all in the academic manuscript, 
+If the target academic manuscript is not structured at all, for example, no heading-like lines or no sections at all in the target academic manuscript, 
 trigger ``No academic writing structures`` and go to Section ``4 Deliverables`` with the comment list and a rejection recommendation. 
 
-- If the academic manuscript has body sections but there are no subsections in any of the body sections, trigger ``No subsections in body sections``. 
+- If the target academic manuscript has body sections but there are no subsections in any of the body sections, trigger ``No subsections in body sections``. 
 - Each section in Components 5-7 should have an order number at the beginning of its heading. Section numbering starts at 1. Under each section, subsection numbering starts at X.1. Under each subsection, subsubsection numbering starts at X.Y.1. 
-  - If the academic manuscript has these sections and their subsections, but none of their headings contain an order number, trigger ``Section or subsection headings have no ordering``. 
-  - If the academic manuscript has these sections and their subsections, but some of their headings have inconsistent order number formatting, trigger ``Inconsistent order number formatting in section and subsection headings``. 
+  - If the target academic manuscript has these sections and their subsections, but none of their headings contain an order number, trigger ``Section or subsection headings have no ordering``. 
+  - If the target academic manuscript has these sections and their subsections, but some of their headings have inconsistent order number formatting, trigger ``Inconsistent order number formatting in section and subsection headings``. 
 - If one component is interspersed with another or more components, trigger ``Interspersed components``. For mapping purposes, all content belonging to the same component should still be assigned to that component by adjusting the order in order to ensure the order of the components. 
 
 ### 3.3 Title
 
-If the academic manuscript does not provide a title, trigger ``No manuscript titles`` and go to Section ``3.4 Authors and affiliations``. 
+If the target academic manuscript does not provide a title, trigger ``No manuscript titles`` and go to Section ``3.4 Authors and affiliations``. 
 
-If the academic manuscript provides three or more titles, trigger ``Three or more manuscript titles`` and go to Section ``3.4 Authors and affiliations``. 
+If the target academic manuscript provides three or more titles, trigger ``Three or more manuscript titles`` and go to Section ``3.4 Authors and affiliations``. 
 
-If the academic manuscript provides two titles, check whether one is the main title and the other is a subtitle. 
+If the target academic manuscript provides two titles, check whether one is the main title and the other is a subtitle. 
 If not logical, trigger ``The two titles do not constitute a main title and a subtitle``. 
 If the typesetting of the two is misleading, trigger ``Misleading typesetting of the main title and the subtitle``. 
 
@@ -173,25 +196,25 @@ If the title does not sound scientific or academic, add a suitable comment to th
 
 ### 3.4 Authors and affiliations
 
-Determine whether the academic manuscript is a double-blind peer review. 
+Determine whether the target academic manuscript is a double-blind peer review. 
 
-If it is a double-blind peer review, try to look for any places in the files of the academic manuscript where the authors' (including the corresponding authors') information is leaked. 
+If it is a double-blind peer review, try to look for any places in the files of the target academic manuscript where the authors' (including the corresponding authors') information is leaked. 
 If any information is found, trigger ``Names and affiliations disclosed in a double-blind review manuscript``. 
 
 If it is not a double-blind peer review, check the following issues. 
 
-- Count the number of authors. If the academic manuscript is not currently under peer review in a top-tier venue and too many authors are in the academic manuscript, trigger ``Small-scale papers co-authored by too many authors``. 
+- Count the number of authors. If the target academic manuscript is not currently under peer review in a top-tier venue and too many authors are in the target academic manuscript, trigger ``Small-scale papers co-authored by too many authors``. 
 - Check the capitalization of the author names. Add a suitable comment to the comment list if an obvious issue is found. 
 - Check the author affiliations. Add a suitable comment to the comment list if an obvious issue is found. 
 
 ### 3.5 Abstract
 
-If the academic manuscript does not provide an abstract or provides two or more abstracts, trigger ``Incorrect number of Abstracts``. 
-For the former case, this academic manuscript should be rejected. If ``Incorrect number of Abstracts`` is triggered, go to Section ``3.6 Keywords``. 
+If the target academic manuscript does not provide an abstract or provides two or more abstracts, trigger ``Incorrect number of Abstracts``. 
+For the former case, this target academic manuscript should be rejected. If ``Incorrect number of Abstracts`` is triggered, go to Section ``3.6 Keywords``. 
 
 Count the words in the Abstract. If 301 or more words are used, trigger ``Abstract is too long``. If 149 or fewer words are used, trigger ``Abstract is too short``. 
 
-If the academic manuscript comes from science or engineering and the Abstract is bulleted or structured by inline headings, trigger ``Bulleted Abstract in an academic manuscript from scientific or engineering``. 
+If the target academic manuscript comes from science or engineering and the Abstract is bulleted or structured by inline headings, trigger ``Bulleted Abstract in an academic manuscript from scientific or engineering``. 
 
 If the Abstract is a compilation of summaries from each section, trigger ``The Abstract is a compilation of summaries from each section``. 
 
@@ -214,22 +237,22 @@ If a keyword is a large concept (e.g., AI), add a suitable comment to the commen
 
 ### 3.7 Introduction
 
-If the academic manuscript comes from science or engineering and the Introduction section contains one or more subsections, trigger ``Sectioned Introduction in an academic manuscript from science or engineering``. 
-If the academic manuscript comes from the arts but there is only one section in the Introduction section, trigger ``Only one subsection in the Introduction``. 
+If the target academic manuscript comes from science or engineering and the Introduction section contains one or more subsections, trigger ``Sectioned Introduction in an academic manuscript from science or engineering``. 
+If the target academic manuscript comes from the arts but there is only one section in the Introduction section, trigger ``Only one subsection in the Introduction``. 
 
 If the Introduction section is too long due to too much information about the research background, trigger ``Too much research background in the Introduction``. 
 
-Check whether other issues about the Introduction section in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the Introduction section in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.8 Body sections
 
 Check whether the following issues exist in the body sections. 
 
-- If the academic manuscript is research, there should be a ``Method``, a ``Methodology``, or a ``Methods and Materials`` section. 
-- If the academic manuscript is computer science research, there should be ``Experiments`` and ``Results and Discussion`` sections. 
-- If the academic manuscript is a review, trigger ``The review manuscript summarizes without critical discussion`` if it just enumerates literature or methodologies. 
+- If the target academic manuscript is research, there should be a ``Method``, a ``Methodology``, or a ``Methods and Materials`` section. 
+- If the target academic manuscript is computer science research, there should be ``Experiments`` and ``Results and Discussion`` sections. 
+- If the target academic manuscript is a review, trigger ``The review manuscript summarizes without critical discussion`` if it just enumerates literature or methodologies. 
 
-Check whether other issues about the body sections in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the body sections in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.9 Conclusions
 
@@ -241,7 +264,7 @@ A satisfactory Conclusions section should be organized in two paragraphs, where 
 1. Conclude the whole manuscript. 
 2. Provide some limitations and possible future research directions (future work). 
 
-Check whether other issues about the Conclusions in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the Conclusions in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.10 Back matter sections
 
@@ -250,26 +273,26 @@ If no back matter sections are provided, go to Section ``3.11 References``.
 If any back matter section includes any order number in its heading, trigger ``Back matter section headings contain order numbers``. 
 If the authors declare in the data availability statement that data will only be publicly available after publication and the relative peer-review round is 1, trigger ``Declare in data availability statement that data will only be publicly available after publication``. 
 
-Check whether other issues about the back matter sections in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the back matter sections in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.11 References
 
 Normally, the heading of References should be "References" or "Reference". Some LaTeX templates will format the heading incorrectly (e.g., "Bibliography"). In this case, trigger ``Incorrect References heading``. 
 
-Check whether other issues about the References in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the References in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.12 Appendix
 
 If no appendix is provided, go to Section ``3.13 Journal requirements``. 
 
-Check whether issues about the Appendix in the ``README.md`` exist in the academic manuscript. 
+Check whether issues about the Appendix in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.13 Journal requirements
 
-If the academic venue the academic manuscript is submitted to is ``Engineering Applications of Artificial Intelligence (EAAI)``, check for the highlights and the graphical abstract in the following places. 
+If the academic venue the target academic manuscript is submitted to is ``Engineering Applications of Artificial Intelligence (EAAI)``, check for the highlights and the graphical abstract in the following places. 
 
 - Supplemental materials
-- The academic manuscript
+- The clean academic manuscript
 
 If highlights are not provided, trigger ``Missing highlights``. 
 
@@ -277,13 +300,13 @@ If a graphical abstract is not provided, trigger ``Missing graphical abstract``.
 
 ### 3.14 Multimedia
 
-If there are no figures or tables throughout the academic manuscript, trigger ``No figures or tables throughout the academic manuscript``. 
+If there are no figures or tables throughout the target academic manuscript, trigger ``No figures or tables throughout the target academic manuscript``. 
 
-Check whether other issues about the Multimedia in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the Multimedia in the ``README.md`` exist in the target academic manuscript. **NEVER** check this for the figures in the appendix. 
 
 ### 3.15 Others
 
-Check whether other issues in the ``README.md`` exist in the academic manuscript. 
+Check whether other issues about the Writing in the ``README.md`` exist in the target academic manuscript. 
 
 ### 3.16 Recommendation
 
@@ -296,29 +319,30 @@ For each comment that is not copied from ``README.md`` in the comment list, ensu
 3. If the comment points out a problem with a potentially unexpected result, write the problem first and then the potentially unexpected result. For example, ``There are too many large blanks in this academic manuscript, which makes it hard for readers to follow. `` is a satisfactory comment. 
 4. If the comment states how to resolve a problem with detailed examples, write the solution first and then the detailed examples. For example, ``Please remove the large blanks in this academic manuscript. For example, please remove the large blank between Figures 1 and 2. `` is a satisfactory comment. 
 
-Subsequently, for each comment in the comment list, ensure that it meets the following requirements. Normally, the comment copied from ``README.md`` should meet the following requirements. If not, please add a warning to the warning list after revising it. 
+Subsequently, for each comment in the comment list, ensure that it meets the following requirements. Normally, comments directly copied from ``README.md`` should meet the following requirements. If not, please add a warning to the warning list after revising it. 
 
 1. **Only** use standard ASCII characters in each comment. Replace all curly quotes with ASCII straight quotes. Represent special characters with LaTeX source rather than Unicode symbols. The comment ``Using a star to represent multiplication is strictly forbidden. Please change "3 * 3" to "$3 \times 3$". `` should be a satisfactory comment. 
 2. In the comment, replace every ``Because`` with ``Since`` or ``As``, and every ``because`` with ``since``. 
 3. If the comment is asking the authors to supply, state, disclose, or add information, use ``provide`` as a verb rather than ``report``. Avoid excessive enumeration. Use ``etc. `` when necessary. 
 4. If a comment contains one or more semicolons, replace each semicolon with a period and capitalize the first letter of the word that follows it. 
 5. If a comment ends with a line-start prohibited punctuation mark (e.g., a period, a comma, a colon), add exactly one trailing ASCII space after that mark. 
+6. Ensure that the comment has no grammatical errors. If quoting an example of a grammatical error from the original target academic manuscript, simply retain the original wording within the quotes. 
 
 If any direct rejection is issued in the previous subsections in this section, set the recommendation to reject. 
 Otherwise, the executing AI agent should provide a recommendation among "Reject", "Major Revision", "Minor Revision", and "Accept" according to the comment list. 
 
-- The academic manuscript is submitted to an academic journal that is indexed by the SCIE or the SSCI database or an academic conference that is indexed in the CCF database. 
+- The target academic manuscript is submitted to an academic journal that is indexed in the SCIE or the SSCI database or an academic conference that is indexed in the CCF database. 
   - If both the absolute and relative peer-review rounds are 1, recommend "Reject" or "Major Revision" on most occasions. **NEVER** recommend "Accept" in this case. 
   - If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, recommend "Reject", "Major Revision", or "Minor Revision" on most occasions. 
   - If both the absolute and relative peer-review rounds are not smaller than 2, recommend "Reject", "Major Revision", "Minor Revision", or "Accept". 
-- The academic manuscript is submitted to an academic journal that is **NOT** indexed by the SCIE or the SSCI database. 
+- The target academic manuscript is submitted to an academic journal that is **NOT** indexed by the SCIE or the SSCI database. 
   - If both the absolute and relative peer-review rounds are 1, recommend "Reject", "Major Revision", or "Minor Revision". Never recommend "Accept" in this case. 
   - If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, recommend "Reject", "Major Revision", or "Minor Revision" on most occasions. 
   - If both the absolute and relative peer-review rounds are not smaller than 2, recommend one of the four according to the comment list. 
-- The academic manuscript is submitted to an academic conference that is **NOT** indexed in the CCF database. 
+- The target academic manuscript is submitted to an academic conference that is **NOT** indexed in the CCF database. 
   - Recommend "Reject", "Major Revision", "Minor Revision", or "Accept". 
 
-Go to Section ``4 Deliverables`` with the metadata of the academic manuscript, the comment list, the warning list, and the recommendation. 
+Go to Section ``4 Deliverables`` with the metadata of the target academic manuscript, the comment list, the warning list, and the recommendation. 
 
 ## 4 Deliverables
 
@@ -350,7 +374,7 @@ Initialize an empty string. Sequentially process the following subsubsections in
 If the relative peer-review round is 1 while the absolute peer-review round is not smaller than 2, append this disclosure to the string. 
 
 ```text
-This paper seems to be a revision, but I did not review it in previous rounds. Please forgive me for treating it as a first-round submission in this peer-review round. 
+This paper seems to be a revision, but I did not review it in previous rounds. Please forgive me for treating it as a first-round submission for this peer-review round. 
 ```
 
 Subsequently, if the relative peer-review round is 1, summarize the target academic manuscript in 20-30 words and append the summary to the string. 
@@ -367,17 +391,17 @@ Subsequently, if both the absolute and relative peer-review rounds are not small
 Subsequently, if both the absolute and relative peer-review rounds are not smaller than 2, check the recommendation. 
 
 - The recommendation is "Major Revision". 
-  - If both the absolute and relative peer-review rounds are not smaller than 3, append ``The academic manuscript looks better than the previous ones. However, there are still some issues. `` to the string. 
+  - If both the absolute and relative peer-review rounds are not smaller than 3, append ``The academic manuscript looks better than the previous versions. However, there are still some issues. `` to the string. 
   - If the relative peer-review round is 2, append ``The academic manuscript looks better than the previous one. However, there are still some issues. `` to the string. 
 - The recommendation is "Minor Revision". 
-  - If both the absolute and relative peer-review rounds are not smaller than 3, append ``The academic manuscript looks much better than the previous ones. Some small issues remain. `` to the string. 
+  - If both the absolute and relative peer-review rounds are not smaller than 3, append ``The academic manuscript looks much better than the previous versions. Some small issues remain. `` to the string. 
   - If the relative peer-review round is 2, append ``The academic manuscript looks much better than the previous one. Some small issues remain. `` to the string. 
 - For other recommendations, no need to append any string to the string. 
 
 Subsequently, check whether the recommendation is "Accept". 
 
 - If yes, append ``The academic manuscript can now be accepted. `` to the string. If the comment list is not empty, append ``Here are some additional comments. `` to the string. 
-- Otherwise, append ``Here are my comments. `` (when the relative peer-review round is 1) or ``Here are my comments in this peer-review round. `` (when the relative peer-review round is not smaller than 2) to the string. 
+- Otherwise, append ``Here are my comments. `` (when the relative peer-review round is 1) or ``Here are my comments for this peer-review round. `` (when the relative peer-review round is not smaller than 2) to the string. 
 
 #### 4.1.2 Numbered Comments
 
@@ -430,22 +454,22 @@ With the academic venue, query the following databases from the Internet.
 
 - SCIE (if the academic venue is an academic journal)
   - If the academic venue is indexed by the SCIE database, query its JCR partition. Add the key "SCIE" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SCIE":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"SCIE": false`` to the JSON. 
 - SSCI (if the academic venue is an academic journal)
   - If the academic venue is indexed by the SSCI database, query its JCR partition. Add the key "SSCI" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"SSCI":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"SSCI": false`` to the JSON. 
 - ESCI (if the academic venue is an academic journal)
   - If the academic venue is indexed by the ESCI database, query its JCR partition. Add the key "ESCI" with its JCR partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"ESCI":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"ESCI": false`` to the JSON. 
 - EI
-  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI":true`` to the JSON. 
-  - Otherwise, add the key-value pair ``"EI":false`` to the JSON. 
+  - If the academic venue is indexed by the EI database, add the key-value pair ``"EI": true`` to the JSON. 
+  - Otherwise, add the key-value pair ``"EI": false`` to the JSON. 
 - CAS (if the academic venue is an academic journal)
   - If the academic venue is indexed by the CAS database, query its CAS partition. Add the key "CAS" with its CAS partition as the integer value to the JSON. 
-  - Otherwise, add the key-value pair ``"CAS":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"CAS": false`` to the JSON. 
 - CCF
   - If the academic venue is recommended by CCF, query its CCF partition. Add the key "CCF" with its CCF partition as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CCF":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"CCF": false`` to the JSON. 
 - CACR
   - If the academic venue is recommended by CACR, query its CACR partition. Add the key "CACR" with its CACR partition as the string value to the JSON. 
-  - Otherwise, add the key-value pair ``"CACR":false`` to the JSON. 
+  - Otherwise, add the key-value pair ``"CACR": false`` to the JSON. 
